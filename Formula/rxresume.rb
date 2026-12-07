@@ -3,8 +3,8 @@ class Rxresume < Formula
 
   desc "Reactive Resume API client, CLI, and FastMCP server"
   homepage "https://github.com/AtaCanYmc/reactive-resume-api-client-py"
-  url "https://github.com/AtaCanYmc/reactive-resume-api-client-py/archive/refs/tags/v0.8.tar.gz" # x-release-please-version
-  sha256 "153fd7929848a80c6894a8f0af848bbe0cdc00e1f5a0fde15f3a674a51d1a883"
+  url "https://github.com/AtaCanYmc/reactive-resume-api-client-py/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "9cf92cce695fb31795905bc059ca622bc9d7b8946f1e2453e35d1a16e4a8d5d4"
   license "MIT"
   head "https://github.com/AtaCanYmc/reactive-resume-api-client-py.git", branch: "main"
 
