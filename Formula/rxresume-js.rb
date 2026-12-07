@@ -1,8 +1,8 @@
 class RxresumeJs < Formula
   desc "TypeScript SDK, CLI, and MCP server for Reactive Resume v6.1.1"
   homepage "https://github.com/AtaCanYmc/reactive-resume-api-client-js"
-  url "https://github.com/AtaCanYmc/reactive-resume-api-client-js/archive/refs/tags/v1.0.1.tar.gz"
-  sha256 "b8c10922dbe95a6f03ca54837493749240333774e7d7e335b818257c19684c7c"
+  url "https://github.com/AtaCanYmc/reactive-resume-api-client-js/archive/refs/tags/reactive-resume-api-client-js-v1.4.0.tar.gz"
+  sha256 "eb608bf2a0f812139089483e3e180760e639321bf54622860cad5df2e51e06a6"
   license "MIT"
 
   depends_on "node"
