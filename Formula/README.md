@@ -21,6 +21,7 @@ This directory contains Homebrew formula specifications (`.rb`) maintained in th
 | [`rubberorca.rb`](rubberorca.rb) | `rubberorca` | `0.1.4` | Apache-2.0 | `rubberorca`, `rubberorca-mcp` |
 | [`rubberotter.rb`](rubberotter.rb) | `rubberotter` | `1.4.0` | Apache-2.0 | `rubberotter`, `otter-cli` |
 | [`rxresume.rb`](rxresume.rb) | `rxresume` | `0.8` | MIT | `rxresume`, `rxresume-mcp` |
+| [`rxresume-js.rb`](rxresume-js.rb) | `rxresume-js` | `1.0.1` | MIT | `rxresume` |
 | [`stock-fetcher.rb`](stock-fetcher.rb) | `stock-fetcher` | `0.4.0` | Apache-2.0 | `stock-fetcher` |
 | [`yargitay-karar-scraper.rb`](yargitay-karar-scraper.rb) | `yargitay-karar-scraper` | `0.1.4` | Apache-2.0 | `yargitay-karar-cli`, `yargitay-karar-mcp` |
 
