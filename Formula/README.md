@@ -17,7 +17,7 @@ This directory contains Homebrew formula specifications (`.rb`) maintained in th
 | [`reels-wiki.rb`](reels-wiki.rb) | `reels-wiki` | `0.1.5` | MIT | `reels-sync` |
 | [`resmi-gazete-cli.rb`](resmi-gazete-cli.rb) | `resmi-gazete-cli` | `0.1.3` | Apache-2.0 | `resmi-gazete-cli`, `resmi-gazete-mcp` |
 | [`robo-market-search.rb`](robo-market-search.rb) | `robo-market-search` | `1.13.0` | Apache-2.0 | `robo-search` |
-| [`rtfs.rb`](rtfs.rb) | `rtfs` | `0.1.11` | AGPL-3.0-or-later | `rtfs` |
+| [`rtfs.rb`](rtfs.rb) | `rtfs` | `0.1.12` | AGPL-3.0-or-later | `rtfs` |
 | [`rubberorca.rb`](rubberorca.rb) | `rubberorca` | `0.1.4` | Apache-2.0 | `rubberorca`, `rubberorca-mcp` |
 | [`rubberotter.rb`](rubberotter.rb) | `rubberotter` | `1.4.0` | Apache-2.0 | `rubberotter`, `otter-cli` |
 | [`rxresume.rb`](rxresume.rb) | `rxresume` | `0.9.0` | MIT | `rxresume`, `rxresume-mcp` |
