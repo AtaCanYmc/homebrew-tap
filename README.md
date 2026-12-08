@@ -552,3 +552,9 @@ See [SECURITY.md](SECURITY.md) for our vulnerability disclosure policy and respo
 ## License
 
 This tap repository and its formula definitions are licensed under the MIT License. See [LICENSE](LICENSE) for details. Bundled upstream tools maintain their respective open-source licenses as noted in the [Available Formulae](#available-formulae) table.
+
+## Formulas
+
+| Formula | Description | Install | Source |
+| --- | --- | --- | --- |
+| `forex-pytory` | Economic calendar scraper CLI and MCP server across financial markets | `brew install AtaCanYmc/tap/forex-pytory` | [AtaCanYmc/forex-pytory](https://github.com/AtaCanYmc/forex-pytory) |
