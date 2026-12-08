@@ -3,8 +3,8 @@ class ForexPytory < Formula
 
   desc "Economic calendar scraper CLI and MCP server across financial markets"
   homepage "https://github.com/AtaCanYmc/forex-pytory"
-  url "https://github.com/AtaCanYmc/forex-pytory/archive/refs/tags/v0.2.0.tar.gz" # x-release-please-version
-  sha256 "d9ef27779b1178bbe56fc2684ce66c67be466e82784852cea6c2b3c784a81a7a"
+  url "https://files.pythonhosted.org/packages/d9/63/269df47450661f9592b5356dfdb1089eb6284ad67e38ee6147a8096b7f1f/forex_pytory-0.4.0.tar.gz" # x-release-please-version
+  sha256 "9e3dd59b0f1a84bbca36d4c800dbb3914aae60634584b0879e371ec6ce21e0fa"
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/forex-pytory.git", branch: "main"
 
