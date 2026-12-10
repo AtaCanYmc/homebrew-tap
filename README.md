@@ -51,7 +51,7 @@ Interactive architecture diagram: [docs/architecture.html](https://atacanymc.git
 
 | Formula | Version | Description | Target Binary | License | Source Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`forex-pytory`](Formula/forex-pytory.rb) | `0.4.0` | Economic calendar scraper CLI and MCP server across financial markets | `forex-scraper`, `forex-mcp` | Apache-2.0 | [AtaCanYmc/forex-pytory](https://github.com/AtaCanYmc/forex-pytory) |
+| [`forex-pytory`](Formula/forex-pytory.rb) | `0.5.0` | Economic calendar scraper CLI and MCP server across financial markets | `forex-scraper`, `forex-mcp` | Apache-2.0 | [AtaCanYmc/forex-pytory](https://github.com/AtaCanYmc/forex-pytory) |
 | [`home-lite-llm`](Formula/home-lite-llm.rb) | `1.3.1` | Self-hosted LiteLLM gateway CLI for local and cloud AI routing | `hlm` | MIT | [AtaCanYmc/home-lite-llm](https://github.com/AtaCanYmc/home-lite-llm) |
 | [`izko-gold-price-api`](Formula/izko-gold-price-api.rb) | `0.2.0` | Izmir Jewelers Chamber gold and currency rates CLI, REST API, and MCP server | `izko-gold-price-api`, `izko-gold-price-mcp` | MIT | [AtaCanYmc/izko-gold-price-api](https://github.com/AtaCanYmc/izko-gold-price-api) |
 | [`izmir-cli`](Formula/izmir-cli.rb) | `2.3.0` | Izmir Buyuksehir Belediyesi Acik Veri Portali CLI Araci | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 | [AtaCanYmc/izmir-open-data-js](https://github.com/AtaCanYmc/izmir-open-data-js) |
