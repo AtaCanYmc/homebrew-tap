@@ -1,8 +1,8 @@
 class Rtfs < Formula
   desc "Multi-Source Movie & TV Script CLI, Python SDK, and FastMCP Server"
   homepage "https://github.com/AtaCanYmc/rtfs"
-  url "https://github.com/AtaCanYmc/rtfs/archive/refs/tags/v0.1.14.tar.gz" # x-release-please-version
-  sha256 "593dc8e55dcc7a4a0dddb38bb269c379897af7d5dc8c9035298ca5c601abf13e"
+  url "https://github.com/AtaCanYmc/rtfs/archive/refs/tags/v0.1.15.tar.gz" # x-release-please-version
+  sha256 "6257b310c914b542e5551ed218fb2add439e70494137558aed52251b9c99c28e"
   license "AGPL-3.0-or-later"
   head "https://github.com/AtaCanYmc/rtfs.git", branch: "main"
 
