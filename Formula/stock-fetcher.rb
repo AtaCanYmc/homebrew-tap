@@ -1,8 +1,8 @@
 class StockFetcher < Formula
   desc "Unified copyright-free stock image search and download CLI"
   homepage "https://github.com/AtaCanYmc/stock-fetcher"
-  url "https://github.com/AtaCanYmc/stock-fetcher/archive/refs/tags/stock-fetcher-v0.4.0.tar.gz" # x-release-please-version
-  sha256 "19824972a9a17dc97e5a710040980ff9e6a29cea8c65caf511ccd3b3c6039ab3"
+  url "https://github.com/AtaCanYmc/stock-fetcher/archive/refs/tags/stock-fetcher-v0.5.0.tar.gz" # x-release-please-version
+  sha256 "623cae7e2d37f8c5cb724b2323c4cdaed1fbf0f1f027c896f3b656cbf97998b0"
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/stock-fetcher.git", branch: "main"
 
