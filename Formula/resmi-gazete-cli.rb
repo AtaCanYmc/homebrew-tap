@@ -3,8 +3,8 @@ class ResmiGazeteCli < Formula
 
   desc "T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve MCP Sunucusu"
   homepage "https://github.com/AtaCanYmc/resmi-gazete-cli"
-  url "https://github.com/AtaCanYmc/resmi-gazete-cli/archive/refs/tags/v0.1.3.tar.gz" # x-release-please-version
-  sha256 "f86a701a5e8ed41298584d16fa7a923c92d33b3856d731625bbfe84fccc5c78b"
+  url "https://github.com/AtaCanYmc/resmi-gazete-cli/archive/refs/tags/v0.1.5.tar.gz" # x-release-please-version
+  sha256 "114ca6a0038c6427cd3c1e9b03aec0e7de98dccadba92671608a79d13f5428a2"
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/resmi-gazete-cli.git", branch: "main"
 
