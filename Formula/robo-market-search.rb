@@ -3,8 +3,8 @@ class RoboMarketSearch < Formula
 
   desc "Turkiye'nin Elektronik Market Arama Motoru ve Sepet Optimizasyon CLI"
   homepage "https://github.com/AtaCanYmc/robo-market-search"
-  url "https://files.pythonhosted.org/packages/5e/47/de26895ba5b16fe83769aa8a6946fc41f0ed2e1249009d09e7b526bb0099/robo_market_search-1.13.0.tar.gz"
-  sha256 "83bb55ece636396b6e2fd2b48897065c686dfe66e25ba16e5100ef4f132bbaed"
+  url "https://files.pythonhosted.org/packages/e4/c7/327e8f29950e510262d49ff1f7a8b2fb323e7a42fbe1b611292ae3e1d4e0/robo_market_search-1.15.0.tar.gz"
+  sha256 "04625f5337b62c7341c7710556dc75243ead2a87759f1169fc36bdb2486a5cdf"
   license "Apache-2.0"
 
   depends_on "python@3.12"
@@ -25,8 +25,8 @@ class RoboMarketSearch < Formula
   end
 
   resource "curl-cffi" do
-    url "https://files.pythonhosted.org/packages/96/4c/69074f9797d83a5401b3c6bc58c5de5aad6d1a085d0497b87a093a152e87/curl_cffi-0.17.0.tar.gz"
-    sha256 "31ee8500d06d6502ce1ec0b7ded1c5aa8e8f3401bbe37ccd78d6153d859d8f3c"
+    url "https://files.pythonhosted.org/packages/f9/9f/6768cb0e1d4925ae3e6414d55bbe0292d8bdbf48168f49da79c8a0b36d83/curl_cffi-0.17.1.tar.gz"
+    sha256 "ff04c638ce020e3b2925184f83aa7ef8039557b94c0e3dacf39cc6040a59f254"
   end
 
   resource "pycparser" do
@@ -35,8 +35,8 @@ class RoboMarketSearch < Formula
   end
 
   resource "soupsieve" do
-    url "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
-    sha256 "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
+    url "https://files.pythonhosted.org/packages/6a/1a/6be7f2948e3451db491bda7a8aaa4838d93c41953a3bc450ddba343b2038/soupsieve-4.1.5.tar.gz"
+    sha256 "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
   end
 
   resource "typing-extensions" do
