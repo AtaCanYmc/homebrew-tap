@@ -224,11 +224,12 @@ izko-gold-price-mcp
 izmir-cli --help
 izmir --help
 
-# Query public transport routes
-izmir ulasim hatlar
+# Query duty pharmacies or search CKAN catalog
+izmir get nobetcieczaneler
+izmir search otopark --format json
 
-# Start the MCP server for AI integration
-izmir-cli mcp
+# Start the MCP server over stdio for AI integration
+izmir-mcp
 ```
 
 - **Dependencies**: `node`
