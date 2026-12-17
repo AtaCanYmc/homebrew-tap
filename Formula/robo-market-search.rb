@@ -3,8 +3,8 @@ class RoboMarketSearch < Formula
 
   desc "Turkiye'nin Elektronik Market Arama Motoru ve Sepet Optimizasyon CLI"
   homepage "https://github.com/AtaCanYmc/robo-market-search"
-  url "https://files.pythonhosted.org/packages/e4/c7/327e8f29950e510262d49ff1f7a8b2fb323e7a42fbe1b611292ae3e1d4e0/robo_market_search-1.15.0.tar.gz"
-  sha256 "04625f5337b62c7341c7710556dc75243ead2a87759f1169fc36bdb2486a5cdf"
+  url "https://files.pythonhosted.org/packages/5a/fb/734511aa984d57346026df0924b39fbc6b5004ce4c8a9523e65874e1f00f/robo_market_search-1.16.0.tar.gz"
+  sha256 "c0b0dade80f9c3b3808986878e234130af29581eacb0b59e11159802220d2dd6"
   license "Apache-2.0"
 
   depends_on "python@3.12"
