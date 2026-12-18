@@ -13,13 +13,13 @@ class IzmirData < Formula
     regex(/^v?(\d+(?:\.\d+)+)$/i)
   end
 
+  conflicts_with "izmir-cli", because: "both install an `izmir-mcp` binary"
+
   depends_on "rust" => :build
   depends_on "cryptography"
   depends_on "libyaml"
   depends_on "pydantic"
   depends_on "python@3.14"
-
-  conflicts_with "izmir-cli", because: "both install an `izmir-mcp` binary"
 
   pypi_packages extra_packages:   %w[anyio idna],
                 exclude_packages: %w[cffi cryptography pycparser pydantic watchfiles]
