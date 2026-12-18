@@ -62,11 +62,13 @@ Homebrew formulae in this tap follow strict quality guidelines:
 
 ### 4. Local Verification Suite
 
+When adding a formula, list it in `README.md` (table of contents, formulae table, details section), `Formula/README.md`, `docs/index.html` (formula card and Brewfile snippet), and `docs/llms.txt`, then run `make sync` to fill in versions and counts and `make test` to confirm nothing is missing.
+
 Run Homebrew's built-in linting and verification commands before committing:
 
 ```bash
 # 1. Audit formula syntax and style constraints
-brew audit --strict ./Formula/<formula-name>.rb
+brew audit --strict AtaCanYmc/tap/<formula-name>
 
 # 2. Run formula integration test
 brew test ./Formula/<formula-name>.rb

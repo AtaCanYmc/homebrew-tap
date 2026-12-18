@@ -9,9 +9,10 @@ A personal Homebrew tap (`AtaCanYmc/tap`). The only "code" is Ruby formula defin
 ## Commands
 
 ```bash
-make test        # ruby -c on every formula + node --check docs/app.js + doc-sync check (what CI's docs-sync job runs)
+make test        # ruby -c on every formula + node --check docs/app.js + docs-check (what CI's docs-sync job runs)
+make sync        # rewrite versions/counts in README, Formula/README.md, docs/index.html, docs/llms.txt
 make style       # brew style Formula/*.rb
-make audit       # brew audit --strict on all formulae
+make audit       # brew audit --strict --tap=AtaCanYmc/tap (audits the installed tap clone, not this checkout)
 make livecheck   # brew livecheck --tap=AtaCanYmc/tap
 make diagram     # re-render docs/architecture.png from docs/architecture.html (needs Google Chrome)
 ```
@@ -19,7 +20,7 @@ make diagram     # re-render docs/architecture.png from docs/architecture.html (
 Single formula:
 
 ```bash
-brew audit --strict ./Formula/<name>.rb
+brew audit --strict AtaCanYmc/tap/<name>   # Homebrew refuses audit on file paths
 brew style --fix ./Formula/<name>.rb
 brew install --build-from-source ./Formula/<name>.rb
 brew test ./Formula/<name>.rb
@@ -28,22 +29,22 @@ curl -sL <tarball-url> | shasum -a 256   # sha256 for url bumps
 
 ## Doc-sync invariant (most common source of CI failures)
 
-`make test` fails unless every formula name appears in **all three** of `README.md`, `Formula/README.md`, and `docs/index.html`. Adding a formula means touching several places by hand:
+`scripts/sync_docs.py --check` (run by `make test`) fails unless every formula name appears in all four of `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt`; stale versions only warn, because bump PRs change `Formula/` first. Adding a formula means touching several places by hand, then running `make sync`:
 
 - `README.md`: TOC entry, "Available Formulae" table row, "Formula Details" section
 - `Formula/README.md`: table row
 - `docs/index.html`: a `<article class="formula-card" data-name="...">` card (with `<h3 class="formula-name">` + `<span class="version-badge">`) and the Brewfile snippet
 - `docs/app.js` `MCP_SERVERS` map, if the tool ships an MCP server
-- `docs/llms.txt`, and the matching `Brewfile.*` category profile (ai-mcp / civic-tr / hardware) where relevant
+- `docs/llms.txt` (one bullet per formula: name, version in parentheses, description), and the matching `Brewfile.*` category profile (ai-mcp / civic-tr / hardware) where relevant
 
-Versions in the README tables and `docs/index.html` version badges are rewritten by the "Sync version tags" step in `.github/workflows/autobump.yml`, which parses the version from `version "..."` or from the `url` (`v1.2.3` / `-1.2.3` before `.tar.gz|.tgz|.zip`). Keep table rows and card markup in the shape its regexes expect. `docs/llms.txt` is not synced automatically.
+`scripts/sync_docs.py` is the single source for version syncing (used by `make sync`, `autobump.yml`, and `bump-formula.yml`). It parses the version from `version "..."` or the top-level `url` (`v1.2.3` / `-1.2.3` before `.tar.gz|.tgz|.zip`) and rewrites table cells, `version-badge` spans, llms.txt lines, and the "N standalone CLI" counts. Keep that markup in the shape its regexes expect.
 
 ## Automation
 
 See `docs/AUTOMATION.md` for details. In short:
 
 - `bump-formula.yml`: upstream repos send `repository_dispatch` (`bump-formula`, payload `formula`/`version`/`url`/`sha256`); the workflow edits the formula, runs `brew update-python-resources` for Virtualenv formulae, style/audit, and opens a PR.
-- `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs and commits with `[skip ci]`.
+- `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml` (a `GITHUB_TOKEN` push triggers no workflows).
 - `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
 - Some formula `url` lines carry a `# x-release-please-version` marker; keep it on that line when editing.

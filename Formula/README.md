@@ -40,7 +40,7 @@ To audit or test an individual formula locally:
 
 ```bash
 # Audit style and Homebrew rules
-brew audit --strict Formula/<formula-name>.rb
+brew audit --strict AtaCanYmc/tap/<formula-name>
 
 # Execute formula test block
 brew test Formula/<formula-name>.rb

@@ -502,17 +502,22 @@ When contributing or verifying formulae locally, run the `Makefile` checks or Ho
 # Run Ruby syntax and doc-sync checks
 make test
 
-# Run Homebrew strict audit across all formulae
+# Rewrite versions and formula counts in README, Formula/README.md and the website from Formula/*.rb
+make sync
+
+# Run Homebrew strict audit across the installed tap
 make audit
 ```
 
 Automated CI workflows in `.github/workflows/` (full reference: [docs/AUTOMATION.md](docs/AUTOMATION.md)):
+
 - `bump-formula.yml`: Handles `repository_dispatch` (`bump-formula`) events to update formula URLs, SHA-256 hashes, and Python resources, then opens a PR.
 - `livecheck.yml`: Runs `brew livecheck` weekly (and via `workflow_dispatch`) to detect upstream releases.
-- `autobump.yml`: Runs `brew bump` and syncs formula versions across `README.md`, `Formula/README.md`, and `docs/index.html`.
+- `autobump.yml`: Runs `brew bump`, syncs formula versions across `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt` with `scripts/sync_docs.py`, then redeploys the website.
 - `tests.yml`: Runs `make test` (`docs-sync`) and `brew test-bot` on macOS and Linux.
 
 Category `Brewfile` profiles are available at the repository root:
+
 - [`Brewfile.ai-mcp`](Brewfile.ai-mcp) (`home-lite-llm`, `reels-wiki`, `rtfs`, `stock-fetcher`, `robo-market-search`, `rxresume`)
 - [`Brewfile.civic-tr`](Brewfile.civic-tr) (`izmir-cli`, `izmir-data`, `resmi-gazete-cli`, `yargitay-karar-scraper`, `izko-gold-price-api`)
 - [`Brewfile.hardware`](Brewfile.hardware) (`rubberorca`, `rubberotter`)
