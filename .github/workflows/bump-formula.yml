@@ -21,6 +21,16 @@ jobs:
         with:
           core: true
 
+      - name: Validate payload
+        env:
+          FORMULA: ${{ github.event.client_payload.formula }}
+          URL: ${{ github.event.client_payload.url }}
+          SHA256: ${{ github.event.client_payload.sha256 }}
+        run: |
+          [[ "$FORMULA" =~ ^[a-z0-9][a-z0-9-]*$ && -f "Formula/${FORMULA}.rb" ]] || { echo "::error::unknown formula '$FORMULA'"; exit 1; }
+          [[ "$URL" =~ ^https:// ]] || { echo "::error::url must be https"; exit 1; }
+          [[ "$SHA256" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::sha256 must be 64 hex characters"; exit 1; }
+
       - name: Update formula url and sha256
         env:
           FORMULA: ${{ github.event.client_payload.formula }}
@@ -49,7 +59,10 @@ jobs:
           FORMULA: ${{ github.event.client_payload.formula }}
         run: |
           brew style --fix "Formula/${FORMULA}.rb"
-          brew audit --strict "Formula/${FORMULA}.rb"
+          brew audit --strict "AtaCanYmc/tap/${FORMULA}"
+
+      - name: Sync versions in README and docs
+        run: python3 scripts/sync_docs.py
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
