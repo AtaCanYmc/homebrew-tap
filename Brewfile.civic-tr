@@ -1,6 +1,6 @@
 tap "AtaCanYmc/tap"
 brew "izmir-cli"
-brew "izmir-data"
+# brew "izmir-data"  # Python alternative to izmir-cli; both ship izmir-mcp, so install only one
 brew "resmi-gazete-cli"
 brew "yargitay-karar-scraper"
 brew "izko-gold-price-api"

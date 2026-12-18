@@ -23,12 +23,32 @@ jobs:
 
       - name: Run brew livecheck
         run: |
-          brew livecheck --tap="${{ github.repository }}" --json | python3 -c '
-          import json, sys
-          data = json.load(sys.stdin)
-          outdated = [d for d in data if d.get("version", {}).get("outdated")]
-          for d in outdated:
-              v = d["version"]
-              print("OUTDATED: {} ({} -> {})".format(d["formula"], v.get("current"), v.get("latest")))
-          print(f"Checked {len(data)} formulae, {len(outdated)} outdated.")
-          '
+          brew livecheck --tap="${{ github.repository }}" --json > livecheck.json
+          python3 - <<'EOF'
+          import json, os
+          data = json.load(open("livecheck.json"))
+          rows, outdated = [], 0
+          for d in sorted(data, key=lambda d: d.get("formula", "")):
+              v = d.get("version", {})
+              status = d.get("status")
+              if status:
+                  state = f"⚠️ {status}: {d.get('messages', [''])[0] if d.get('messages') else ''}".strip()
+              elif v.get("outdated"):
+                  state = "⬆️ update available"
+                  outdated += 1
+              else:
+                  state = "✅ current"
+              rows.append(f"| `{d.get('formula')}` | {v.get('current', '')} | {v.get('latest', '')} | {state} |")
+          summary = [
+              f"### Livecheck: {outdated} of {len(data)} formulae have a newer upstream release",
+              "",
+              "| Formula | Tap | Upstream | State |",
+              "| :--- | :--- | :--- | :--- |",
+              *rows,
+              "",
+              "The daily `brew bump` workflow (autobump.yml) opens PRs for formulae with updates.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\n".join(summary) + "\n")
+          print("\n".join(summary))
+          EOF

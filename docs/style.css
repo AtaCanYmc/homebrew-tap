@@ -886,7 +886,7 @@ button:disabled {
 }
 .builder-pre {
   background: var(--bg-code);
-  color: var(--text-primary);
+  color: #f8fafc;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: var(--space-3);
@@ -1003,4 +1003,73 @@ html, body {
 .code-line code {
   min-width: 0;
   overflow-x: auto;
+}
+
+/* Hero stats */
+.hero-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+.hero-stat {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.hero-stat dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+.hero-stat dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Brewfile profiles */
+.profile-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.profile-items code,
+.profile-note code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text-primary);
+}
+.profile-items {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+.profile-note {
+  margin-top: var(--space-6);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 760px;
+}
+
+/* Builder pair-conflict warning */
+.builder-warning {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--badge-border);
+  background-color: var(--badge-bg);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
 }

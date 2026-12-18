@@ -7,6 +7,8 @@ class RxresumeJs < Formula
 
   depends_on "node"
 
+  conflicts_with "rxresume", because: "both install a `rxresume` binary"
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink libexec.glob("bin/*")

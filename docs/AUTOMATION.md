@@ -9,7 +9,7 @@ This document describes the automated workflows, local `Makefile` targets, and c
 | Workflow | Trigger | Purpose | Permissions |
 | :--- | :--- | :--- | :--- |
 | [`.github/workflows/bump-formula.yml`](../.github/workflows/bump-formula.yml) | `repository_dispatch` (`bump-formula`) | Updates `url` and `sha256`, refreshes Python resources, runs `brew style --fix` and `brew audit --strict`, opens PR | `contents: write`, `pull-requests: write` |
-| [`.github/workflows/livecheck.yml`](../.github/workflows/livecheck.yml) | Weekly cron (`0 4 * * 1`), `workflow_dispatch` | Runs `brew livecheck --tap=AtaCanYmc/tap --json` and reports outdated formulae | `contents: read` |
+| [`.github/workflows/livecheck.yml`](../.github/workflows/livecheck.yml) | Weekly cron (`0 4 * * 1`), `workflow_dispatch` | Runs `brew livecheck --tap=AtaCanYmc/tap --json` and writes a per-formula table (current, upstream, errors) to the run's job summary | `contents: read` |
 | [`.github/workflows/autobump.yml`](../.github/workflows/autobump.yml) | Daily cron (`50 3 * * *`), `workflow_dispatch`, `push` (`Formula/*.rb`) | Runs `brew bump`, syncs formula versions into the docs via `scripts/sync_docs.py`, and dispatches `pages.yml` | `actions: write`, `contents: write`, `pull-requests: write` |
 | [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) | `push` (`main`), `pull_request` | Runs `make test` (`docs-sync` job) and `brew test-bot` on macOS and Ubuntu | `contents: read` |
 | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | `push` (`main` / `docs/`) | Deploys `docs/` to GitHub Pages | `pages: write`, `id-token: write` |
@@ -55,7 +55,7 @@ Upstream repositories can trigger `bump-formula.yml` on release by sending a `re
 | `make js-check` | `node --check docs/app.js` | Validates showcase JavaScript syntax |
 | `make diagram` | Chrome headless screenshot | Renders `docs/architecture.html` to `docs/architecture.png` |
 | `make docs-check` | `python3 scripts/sync_docs.py --check` | Fails if a formula is missing from `README.md`, `Formula/README.md`, `docs/index.html` or `docs/llms.txt`; warns on stale versions or counts (`--strict` makes those fail too) |
-| `make sync` | `python3 scripts/sync_docs.py` | Rewrites versions and formula counts in those four files from `Formula/*.rb` |
+| `make sync` | `python3 scripts/sync_docs.py` | Rewrites versions and formula counts in those four files, and the formula dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`, from `Formula/*.rb` |
 | `make test` | `syntax` + `js-check` + `docs-check` | What the CI `docs-sync` job runs |
 
 ## Formula Bump Guide
