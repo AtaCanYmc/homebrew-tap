@@ -12,6 +12,8 @@ class Rxresume < Formula
   depends_on "pydantic"
   depends_on "python@3.14"
 
+  conflicts_with "rxresume-js", because: "both install a `rxresume` binary"
+
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
     sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"

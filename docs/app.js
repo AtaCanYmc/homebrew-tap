@@ -3,6 +3,17 @@
  * Minimalist, dependency-free vanilla JavaScript (Craftsmanship C-1, C-2, R-26)
  */
 
+// Storage can throw (blocked cookies, some privacy modes, file:// previews).
+// Every read and write goes through these so one failure can't stop the rest of the script.
+const safeStorage = {
+  get(key) {
+    try { return window.localStorage.getItem(key); } catch (err) { return null; }
+  },
+  set(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (err) { /* preference just isn't remembered */ }
+  }
+};
+
 (function () {
   'use strict';
 
@@ -12,7 +23,7 @@
   const STORAGE_KEY = 'tap_theme_preference';
 
   function getPreferredTheme() {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = safeStorage.get(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
@@ -36,7 +47,7 @@
     themeToggle.addEventListener('click', function () {
       const active = document.documentElement.getAttribute('data-theme') || 'dark';
       const nextTheme = active === 'dark' ? 'light' : 'dark';
-      localStorage.setItem(STORAGE_KEY, nextTheme);
+      safeStorage.set(STORAGE_KEY, nextTheme);
       applyTheme(nextTheme);
     });
   }
@@ -113,6 +124,8 @@
     });
   });
 
+  window.tapUi = { showToast: showToast, copyTextToClipboard: copyTextToClipboard };
+
   // 4. Live Formula Filter & Search (R-27: includes empty state)
   const searchInput = document.getElementById('formula-search');
   const formulaCards = document.querySelectorAll('.formula-card');
@@ -176,7 +189,15 @@
     'yargitay-karar-scraper': { command: 'yargitay-karar-mcp' }
   };
 
+  // Pairs that install a binary with the same name; Homebrew links only one of each.
+  const CONFLICTS = [
+    ['izmir-cli', 'izmir-data', 'izmir-mcp'],
+    ['rxresume', 'rxresume-js', 'rxresume']
+  ];
+  const { showToast, copyTextToClipboard } = window.tapUi;
+
   const panel = document.getElementById('builder-panel');
+  const warningEl = document.getElementById('builder-warning');
   const countEl = document.getElementById('builder-count');
   const brewPre = document.getElementById('builder-brew-cmd');
   const mcpPre = document.getElementById('builder-mcp-json');
@@ -189,6 +210,14 @@
     if (selected.length === 0) return;
 
     countEl.textContent = `${selected.length} selected`;
+
+    const clashes = CONFLICTS.filter(([a, b]) => selected.includes(a) && selected.includes(b));
+    if (warningEl) {
+      warningEl.hidden = clashes.length === 0;
+      warningEl.textContent = clashes
+        .map(([a, b, bin]) => `${a} and ${b} both install ${bin}; Homebrew will only link one of them.`)
+        .join(' ');
+    }
     brewPre.textContent = `brew install ${selected.map((n) => `AtaCanYmc/tap/${n}`).join(' ')}`;
 
     const mcpEntries = {};
@@ -262,13 +291,13 @@
     });
   }
 
-  const savedView = localStorage.getItem(VIEW_KEY);
+  const savedView = safeStorage.get(VIEW_KEY);
   if (savedView === 'list' || savedView === 'cards') applyView(savedView);
 
   viewBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = btn.getAttribute('data-view');
-      localStorage.setItem(VIEW_KEY, mode);
+      safeStorage.set(VIEW_KEY, mode);
       applyView(mode);
     });
   });
