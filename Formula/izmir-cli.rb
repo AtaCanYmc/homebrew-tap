@@ -7,6 +7,8 @@ class IzmirCli < Formula
 
   depends_on "node"
 
+  conflicts_with "izmir-data", because: "both install an `izmir-mcp` binary"
+
   def install
     system "npm", "install", *std_npm_args
     bin.install_symlink Dir["#{libexec}/bin/*"]

@@ -4,18 +4,25 @@
 [![Pages Deployment](https://github.com/AtaCanYmc/homebrew-tap/actions/workflows/pages.yml/badge.svg)](https://github.com/AtaCanYmc/homebrew-tap/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Official Homebrew Tap providing custom CLI formulae for macOS and Linux, maintained by Ata Can Yaymacı.
+Homebrew formulae for 16 standalone CLI tools and Model Context Protocol (MCP) servers on macOS and Linux, maintained by Ata Can Yaymacı.
 
-Showcase and documentation site: [https://atacanymc.github.io/homebrew-tap/](https://atacanymc.github.io/homebrew-tap/)
+```bash
+brew tap AtaCanYmc/tap
+brew install <formula>
+```
+
+Searchable catalog, MCP config builder, and Brewfile generator: [atacanymc.github.io/homebrew-tap](https://atacanymc.github.io/homebrew-tap/)
 
 ## Table of Contents
 
 - [Architecture](#architecture)
 - [Available Formulae](#available-formulae)
 - [Quick Start](#quick-start)
-  - [1. Tap the Repository](#1-tap-the-repository)
-  - [2. Direct Formula Installation](#2-direct-formula-installation)
-  - [3. Brewfile Integration](#3-brewfile-integration)
+  - [1. Tap and Install](#1-tap-and-install)
+  - [2. Install a Curated Profile](#2-install-a-curated-profile)
+  - [3. Add to Your Own Brewfile](#3-add-to-your-own-brewfile)
+  - [4. Connect the MCP Servers](#4-connect-the-mcp-servers)
+  - [5. Update or Remove](#5-update-or-remove)
 - [Formula Details](#formula-details)
   - [forex-pytory](#forex-pytory)
   - [home-lite-llm](#home-lite-llm)
@@ -70,85 +77,83 @@ Interactive architecture diagram: [docs/architecture.html](https://atacanymc.git
 
 ## Quick Start
 
-### 1. Tap the Repository
-
-Add the tap to your local Homebrew installation:
+### 1. Tap and Install
 
 ```bash
-# Tap the repository
 brew tap AtaCanYmc/tap
-
-# Install any formula
-brew install forex-pytory
-brew install home-lite-llm
-brew install izko-gold-price-api
-brew install izmir-cli
-brew install izmir-data
-brew install lumina
-brew install reels-wiki
-brew install resmi-gazete-cli
-brew install robo-market-search
-brew install rtfs
-brew install rubberorca
-brew install rubberotter
-brew install rxresume
-brew install stock-fetcher
-brew install yargitay-karar-scraper
-
-# Update formulae definitions
-brew update
+brew install lumina            # any name from the table above
 ```
 
-### 2. Direct Formula Installation
-
-Install any formula directly without explicitly tapping beforehand:
+Or install without tapping first:
 
 ```bash
-# Install formulae directly
-brew install AtaCanYmc/tap/forex-pytory
-brew install AtaCanYmc/tap/home-lite-llm
-brew install AtaCanYmc/tap/izko-gold-price-api
-brew install AtaCanYmc/tap/izmir-cli
-brew install AtaCanYmc/tap/izmir-data
 brew install AtaCanYmc/tap/lumina
-brew install AtaCanYmc/tap/reels-wiki
-brew install AtaCanYmc/tap/resmi-gazete-cli
-brew install AtaCanYmc/tap/robo-market-search
-brew install AtaCanYmc/tap/rtfs
-brew install AtaCanYmc/tap/rubberorca
-brew install AtaCanYmc/tap/rubberotter
-brew install AtaCanYmc/tap/rxresume
-brew install AtaCanYmc/tap/stock-fetcher
-brew install AtaCanYmc/tap/yargitay-karar-scraper
 ```
 
-### 3. Brewfile Integration
+### 2. Install a Curated Profile
 
-To manage formulae declaratively via `brew bundle`, add the following entries to your `Brewfile`:
+Three `Brewfile` profiles group related formulae. Install one straight from GitHub with `brew bundle`:
+
+```bash
+# AI and MCP tooling
+curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.ai-mcp | brew bundle --file=-
+
+# Turkish civic and legal data
+curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.civic-tr | brew bundle --file=-
+
+# USB HID hardware
+curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.hardware | brew bundle --file=-
+```
+
+| Profile | Formulae |
+| :--- | :--- |
+| [`Brewfile.ai-mcp`](Brewfile.ai-mcp) | `home-lite-llm`, `reels-wiki`, `rtfs`, `stock-fetcher`, `robo-market-search`, `rxresume` |
+| [`Brewfile.civic-tr`](Brewfile.civic-tr) | `izmir-cli`, `resmi-gazete-cli`, `yargitay-karar-scraper`, `izko-gold-price-api` |
+| [`Brewfile.hardware`](Brewfile.hardware) | `rubberorca`, `rubberotter` |
+
+### 3. Add to Your Own Brewfile
 
 ```ruby
 tap "AtaCanYmc/tap"
-brew "forex-pytory"
-brew "home-lite-llm"
-brew "izko-gold-price-api"
-brew "izmir-cli"
-brew "izmir-data"
 brew "lumina"
-brew "reels-wiki"
-brew "resmi-gazete-cli"
-brew "robo-market-search"
 brew "rtfs"
-brew "rubberorca"
-brew "rubberotter"
-brew "rxresume"
-brew "stock-fetcher"
-brew "yargitay-karar-scraper"
 ```
 
-Apply the configuration:
+Then run `brew bundle`. The [website](https://atacanymc.github.io/homebrew-tap/) can generate a Brewfile from the formulae you select.
+
+### 4. Connect the MCP Servers
+
+These formulae ship an MCP server that speaks stdio. After installing, add the ones you use to your MCP client's config (Claude Desktop, Claude Code, Cursor, and others use this `mcpServers` shape):
+
+```json
+{
+  "mcpServers": {
+    "rtfs": { "command": "rtfs", "args": ["mcp", "--transport", "stdio"] },
+    "yargitay-karar-scraper": { "command": "yargitay-karar-mcp" }
+  }
+}
+```
+
+| Formula | MCP command |
+| :--- | :--- |
+| `forex-pytory` | `forex-mcp` |
+| `izko-gold-price-api` | `izko-gold-price-mcp` |
+| `izmir-cli` / `izmir-data` | `izmir-mcp` |
+| `resmi-gazete-cli` | `resmi-gazete-mcp` |
+| `robo-market-search` | `robo-mcp` |
+| `rtfs` | `rtfs mcp --transport stdio` |
+| `rubberorca` | `rubberorca-mcp` |
+| `rxresume` | `rxresume-mcp` |
+| `yargitay-karar-scraper` | `yargitay-karar-mcp` |
+
+If your client cannot find the command, use the absolute path from `$(brew --prefix)/bin`.
+
+### 5. Update or Remove
 
 ```bash
-brew bundle
+brew update && brew upgrade               # all outdated formulae
+brew uninstall <formula>
+brew untap AtaCanYmc/tap
 ```
 
 ## Formula Details
@@ -516,12 +521,6 @@ Automated CI workflows in `.github/workflows/` (full reference: [docs/AUTOMATION
 - `autobump.yml`: Runs `brew bump`, syncs formula versions across `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt` with `scripts/sync_docs.py`, then redeploys the website.
 - `tests.yml`: Runs `make test` (`docs-sync`) and `brew test-bot` on macOS and Linux.
 
-Category `Brewfile` profiles are available at the repository root:
-
-- [`Brewfile.ai-mcp`](Brewfile.ai-mcp) (`home-lite-llm`, `reels-wiki`, `rtfs`, `stock-fetcher`, `robo-market-search`, `rxresume`)
-- [`Brewfile.civic-tr`](Brewfile.civic-tr) (`izmir-cli`, `izmir-data`, `resmi-gazete-cli`, `yargitay-karar-scraper`, `izko-gold-price-api`)
-- [`Brewfile.hardware`](Brewfile.hardware) (`rubberorca`, `rubberotter`)
-
 ```bash
 # 1. Audit formula syntax and Homebrew style guidelines
 brew audit --strict AtaCanYmc/tap/<formula-name>
@@ -537,15 +536,24 @@ brew install --build-from-source AtaCanYmc/tap/<formula-name>
 
 ### How do Python formulae manage dependencies?
 
-Formulae in this tap utilize Homebrew's `Language::Python::Virtualenv` mechanism. Each tool is built into an isolated virtual environment located in `$(brew --prefix)/Cellar/<formula>/<version>/libexec`. Binaries are symlinked into `$(brew --prefix)/bin`, ensuring system Python and global packages remain untouched.
+Each Python tool is built into its own virtual environment in `$(brew --prefix)/Cellar/<formula>/<version>/libexec`, and only its entry points are symlinked into `$(brew --prefix)/bin`. System Python and globally installed packages are never touched. Node tools are installed the same way with `npm` into `libexec`.
+
+### Which formulae cannot be installed together?
+
+Two pairs ship a binary with the same name, so Homebrew refuses to link the second one:
+
+- `izmir-cli` and `izmir-data` both provide `izmir-mcp`.
+- `rxresume` (Python) and `rxresume-js` (TypeScript) both provide `rxresume`.
+
+Pick one of each pair, or run `brew unlink <formula>` before switching.
 
 ### Can formulae be installed on Linux?
 
 Yes. The formulae run on Linux installations powered by Homebrew on Linux (Linuxbrew). Continuous integration verifies builds against both macOS runners and official Ubuntu-based Homebrew containers.
 
-### How do I update formulae to the latest release?
+### How quickly do new upstream releases arrive?
 
-Run `brew update` to fetch the latest formula definitions from this repository, followed by `brew upgrade <formula>` or `brew upgrade` to upgrade all outdated packages.
+A scheduled `brew bump` run checks every formula daily and opens a pull request when an upstream release appears; most upstream repositories also trigger an immediate bump on release. Run `brew update && brew upgrade` to pick up merged versions.
 
 ## Contributing
 
@@ -558,9 +566,3 @@ See [SECURITY.md](SECURITY.md) for our vulnerability disclosure policy and respo
 ## License
 
 This tap repository and its formula definitions are licensed under the MIT License. See [LICENSE](LICENSE) for details. Bundled upstream tools maintain their respective open-source licenses as noted in the [Available Formulae](#available-formulae) table.
-
-## Formulas
-
-| Formula | Description | Install | Source |
-| --- | --- | --- | --- |
-| `forex-pytory` | Economic calendar scraper CLI and MCP server across financial markets | `brew install AtaCanYmc/tap/forex-pytory` | [AtaCanYmc/forex-pytory](https://github.com/AtaCanYmc/forex-pytory) |

@@ -33,11 +33,13 @@ curl -sL <tarball-url> | shasum -a 256   # sha256 for url bumps
 
 - `README.md`: TOC entry, "Available Formulae" table row, "Formula Details" section
 - `Formula/README.md`: table row
-- `docs/index.html`: a `<article class="formula-card" data-name="...">` card (with `<h3 class="formula-name">` + `<span class="version-badge">`) and the Brewfile snippet
-- `docs/app.js` `MCP_SERVERS` map, if the tool ships an MCP server
+- `docs/index.html`: a `<article class="formula-card" data-name="...">` card (with `<h3 class="formula-name">` + `<span class="version-badge">`), and a profile card in the `#brewfile` section if it joins a `Brewfile.*` profile
+- `docs/app.js` `MCP_SERVERS` map, if the tool ships an MCP server (the hero's MCP count is synced from it), and `CONFLICTS` if it shares a binary name with another formula
 - `docs/llms.txt` (one bullet per formula: name, version in parentheses, description), and the matching `Brewfile.*` category profile (ai-mcp / civic-tr / hardware) where relevant
 
-`scripts/sync_docs.py` is the single source for version syncing (used by `make sync`, `autobump.yml`, and `bump-formula.yml`). It parses the version from `version "..."` or the top-level `url` (`v1.2.3` / `-1.2.3` before `.tar.gz|.tgz|.zip`) and rewrites table cells, `version-badge` spans, llms.txt lines, and the "N standalone CLI" counts. Keep that markup in the shape its regexes expect.
+`scripts/sync_docs.py` is the single source for version syncing (used by `make sync`, `autobump.yml`, and `bump-formula.yml`). It parses the version from `version "..."` or the top-level `url` (`v1.2.3` / `-1.2.3` before `.tar.gz|.tgz|.zip`) and rewrites table cells, `version-badge` spans, llms.txt lines, the "N standalone CLI" counts, the site's `data-stat="formulae"` number, and the bug-report template's formula dropdown. Keep that markup in the shape its regexes expect.
+
+The user's `tap-brewer` skill appends a `## Formulas` table to the README when it can't find its own table header. This README's catalog is the "Available Formulae" table, so don't keep a second `## Formulas` section if one reappears.
 
 ## Automation
 
@@ -47,6 +49,8 @@ See `docs/AUTOMATION.md` for details. In short:
 - `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml` (a `GITHUB_TOKEN` push triggers no workflows).
 - `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
+- `livecheck.yml`: weekly; writes a livecheck table to the job summary.
+- Binary clashes are declared with `conflicts_with` (`izmir-cli`/`izmir-data` share `izmir-mcp`; `rxresume`/`rxresume-js` share `rxresume`). Keep Brewfile profiles and website snippets from listing both halves of a pair.
 - Some formula `url` lines carry a `# x-release-please-version` marker; keep it on that line when editing.
 
 ## Conventions (from CONTRIBUTING.md)

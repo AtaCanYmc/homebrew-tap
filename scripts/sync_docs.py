@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Keep formula names, versions and counts in the docs in step with Formula/*.rb.
 
+Also regenerates the formula dropdown in .github/ISSUE_TEMPLATE/bug_report.yml.
+
   python3 scripts/sync_docs.py          rewrite the docs in place
   python3 scripts/sync_docs.py --check  change nothing; exit 1 if a formula is missing from a doc,
                                         warn (exit 0) if versions or counts are stale
@@ -17,11 +19,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = ("README.md", "Formula/README.md", "docs/index.html", "docs/llms.txt")
+BUG_TEMPLATE = ".github/ISSUE_TEMPLATE/bug_report.yml"
 
 
 def formula_versions():
     versions = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, "Formula", "*.rb"))):
+    paths = glob.glob(os.path.join(ROOT, "Formula", "*.rb"))
+    for path in sorted(paths, key=lambda p: os.path.basename(p)[:-3]):
         name = os.path.basename(path)[:-3]
         text = open(path, encoding="utf-8").read()
         m = re.search(r'^\s*version\s+"([^"]+)"', text, re.M)
@@ -39,7 +43,7 @@ def sync_markdown_table(content, versions):
                 rf"\g<1>{ver}\g<2>",
                 content,
             )
-    return content
+    return re.sub(r"\b\d+( standalone CLI)", rf"{len(versions)}\g<1>", content)
 
 
 def sync_html(content, versions):
@@ -50,7 +54,23 @@ def sync_html(content, versions):
                 rf"\g<1>v{ver}\g<2>",
                 content,
             )
+    content = re.sub(r'(data-stat="formulae">)\d+(<)', rf"\g<1>{len(versions)}\g<2>", content)
+    app_js = open(os.path.join(ROOT, "docs", "app.js"), encoding="utf-8").read()
+    servers = re.search(r"const MCP_SERVERS = \{(.*?)\n  \};", app_js, re.S)
+    if servers:
+        mcp_count = len(re.findall(r"^\s*'[a-z0-9-]+':", servers.group(1), re.M))
+        content = re.sub(r'(data-stat="mcp">)\d+(<)', rf"\g<1>{mcp_count}\g<2>", content)
     return re.sub(r"\b\d+( standalone CLI)", rf"{len(versions)}\g<1>", content)
+
+
+def sync_bug_template(content, versions):
+    """Regenerate the "Affected Formula" dropdown options from Formula/*.rb."""
+    options = "".join(f"        - {name}\n" for name in versions) + "        - other / tap infrastructure\n"
+    return re.sub(
+        r"(    id: formula\n(?:.*\n)*?      options:\n)(?:        - .*\n)+",
+        lambda m: m.group(1) + options,
+        content,
+    )
 
 
 def sync_llms(content, versions):
@@ -87,6 +107,16 @@ def main():
             else:
                 open(path, "w", encoding="utf-8").write(new)
                 print(f"updated {doc}")
+
+    path = os.path.join(ROOT, BUG_TEMPLATE)
+    old = open(path, encoding="utf-8").read()
+    new = sync_bug_template(old, versions)
+    if new != old:
+        if check:
+            stale.append(f"{BUG_TEMPLATE}: formula dropdown out of date (run: make sync)")
+        else:
+            open(path, "w", encoding="utf-8").write(new)
+            print(f"updated {BUG_TEMPLATE}")
 
     if strict:
         problems += stale

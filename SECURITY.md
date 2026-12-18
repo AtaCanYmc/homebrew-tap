@@ -2,24 +2,14 @@
 
 ## Supported Versions
 
-Security updates and patches are applied to the `main` branch. Older commits or custom checkouts are not maintained.
+Only the formula definitions on the `main` branch are supported. Each formula tracks the latest upstream release; fixes are delivered by bumping the formula, not by patching older versions.
 
-| Component | Supported Version | Notes |
+| Component | Supported | How fixes ship |
 | :--- | :--- | :--- |
-| `Formula/forex-pytory.rb` | `>= 0.2.0` | Upstream package releases on PyPI |
-| `Formula/izko-gold-price-api.rb` | `>= 0.2.0` | Upstream package releases on PyPI |
-| `Formula/izmir-cli.rb` | `>= 2.2.0` | Upstream package releases on npm |
-| `Formula/izmir-data.rb` | `>= 0.3.1` | Upstream package releases on PyPI |
-| `Formula/lumina.rb` | `>= 1.3.0` | Upstream package releases on PyPI |
-| `Formula/resmi-gazete-cli.rb` | `>= 0.1.3` | Upstream package releases on PyPI |
-| `Formula/robo-market-search.rb` | `>= 1.12.0` | Upstream package releases on PyPI |
-| `Formula/rtfs.rb` | `>= 0.1.1` | Upstream package releases on PyPI |
-| `Formula/rubberorca.rb` | `>= 0.1.3` | Upstream package releases on GitHub |
-| `Formula/rubberotter.rb` | `>= 1.4.0` | Upstream package releases on GitHub |
-| `Formula/rxresume.rb` | `>= 0.8` | Upstream package releases on PyPI |
-| `Formula/stock-fetcher.rb` | `>= 0.4.0` | Upstream package releases on PyPI |
-| `Formula/yargitay-karar-scraper.rb` | `>= 0.1.4` | Upstream package releases on PyPI |
-| Tap Infrastructure & CI | `main` | Continuous deployment via GitHub Actions |
+| Every formula in [`Formula/`](Formula/) | The version currently on `main` | Formula bump PR (automated via `brew bump` or upstream `repository_dispatch`) |
+| Tap infrastructure (GitHub Actions, `scripts/`, website) | `main` | Direct fix on `main` |
+
+Vulnerabilities in a tool's own code belong in that tool's upstream repository, linked from the [formulae table](README.md#available-formulae). Report here when the problem is in the packaging: a wrong checksum, an unpinned or substituted dependency, an unsafe install step, or a workflow weakness.
 
 ## Reporting a Vulnerability
 

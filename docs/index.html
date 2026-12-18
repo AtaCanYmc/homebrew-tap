@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Official Homebrew Tap for AtaCanYmc. Custom CLI formulae including Lumina for macOS and Linux.">
+  <meta name="description" content="Homebrew tap with 16 standalone CLI tools and MCP servers for macOS and Linux: Turkish civic and legal data, finance, AI tooling, and USB HID hardware.">
   <title>AtaCanYmc Homebrew Tap</title>
   <meta name="theme-color" content="#0f1117">
   <meta property="og:title" content="AtaCanYmc Homebrew Tap">
@@ -50,7 +50,7 @@
         <ul class="nav-list">
           <li><a href="#quick-start" class="nav-link">Quick Start</a></li>
           <li><a href="#formulae" class="nav-link">Formulae</a></li>
-          <li><a href="#brewfile" class="nav-link">Brewfile</a></li>
+          <li><a href="#brewfile" class="nav-link">Profiles</a></li>
           <li><a href="#testing" class="nav-link">Testing</a></li>
         </ul>
       </nav>
@@ -93,17 +93,23 @@
           <span class="meta-tag">macOS &amp; Linux</span>
           <a href="architecture.html" class="meta-tag">Architecture &rarr;</a>
         </div>
-        <h1 class="hero-title">Custom CLI Formulae for Homebrew</h1>
+        <h1 class="hero-title">CLI tools and MCP servers, one <code class="hero-code">brew tap</code> away</h1>
         <p class="hero-description">
-          Maintained by Ata Can Yaymacı. Install standalone tools and art generators with standard Homebrew commands.
+          Command-line tools for Turkish civic and legal data, markets, AI workflows, and USB HID hardware, maintained by Ata Can Yaymacı. Each installs into its own isolated environment and tracks upstream releases automatically.
         </p>
+        <dl class="hero-stats">
+          <div class="hero-stat"><dt>Formulae</dt><dd data-stat="formulae">16</dd></div>
+          <div class="hero-stat"><dt>MCP servers</dt><dd data-stat="mcp">10</dd></div>
+          <div class="hero-stat"><dt>Platforms</dt><dd>macOS &amp; Linux</dd></div>
+          <div class="hero-stat"><dt>Upstream checks</dt><dd>Daily</dd></div>
+        </dl>
 
         <div class="terminal-box" id="quick-start">
           <div class="terminal-bar">
             <span class="terminal-dot red" aria-hidden="true"></span>
             <span class="terminal-dot yellow" aria-hidden="true"></span>
             <span class="terminal-dot green" aria-hidden="true"></span>
-            <span class="terminal-title">Terminal: Tap the repository</span>
+            <span class="terminal-title">Terminal: tap once, then install by name</span>
           </div>
           <div class="terminal-content">
             <div class="command-line">
@@ -131,7 +137,7 @@
         <div class="section-header-row">
           <div>
             <h2 class="section-title">Available Formulae</h2>
-            <p class="section-subtitle">Browse tools packaged in this repository.</p>
+            <p class="section-subtitle">Tick <strong>Select</strong> on any card to build one install command, a Brewfile, and MCP client config.</p>
           </div>
           <div class="search-wrapper">
             <label for="formula-search" class="visually-hidden">Search formulae</label>
@@ -153,6 +159,7 @@
               <button type="button" class="copy-btn" id="builder-clear">Clear</button>
             </div>
           </div>
+          <p id="builder-warning" class="builder-warning" role="status" hidden></p>
           <pre id="builder-brew-cmd" class="builder-pre"></pre>
           <pre id="builder-mcp-json" class="builder-pre" hidden></pre>
         </div>
@@ -1226,44 +1233,49 @@
       </div>
     </section>
 
-    <!-- Brewfile & Configuration -->
+    <!-- Brewfile Profiles -->
     <section class="content-section alternate-section" id="brewfile">
       <div class="container">
-        <h2 class="section-title">Brewfile Integration</h2>
-        <p class="section-subtitle">Include formulae in reproducible development environments using brew bundle.</p>
+        <h2 class="section-title">Install a Profile</h2>
+        <p class="section-subtitle">Curated Brewfiles install a whole group in one command. For your own mix, select cards above and download a Brewfile.</p>
 
-        <div class="code-block-card">
-          <div class="card-top-bar">
-            <span class="code-filename">Brewfile</span>
-            <button class="copy-btn" type="button" data-copy-target="brewfile-code" aria-label="Copy Brewfile configuration">
-              <span class="copy-text">Copy</span>
-            </button>
+        <div class="testing-grid">
+          <div class="test-item">
+            <h3 class="test-heading">AI and MCP tooling</h3>
+            <p class="profile-desc">LLM gateway, knowledge capture, scripts, stock media, market search, and resumes.</p>
+            <p class="profile-items"><code>home-lite-llm</code>, <code>reels-wiki</code>, <code>rtfs</code>, <code>stock-fetcher</code>, <code>robo-market-search</code>, <code>rxresume</code></p>
+            <div class="code-line">
+              <code id="cmd-profile-ai-mcp">curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.ai-mcp | brew bundle --file=-</code>
+              <button class="copy-btn" type="button" data-copy-target="cmd-profile-ai-mcp" aria-label="Copy install command for the AI and MCP tooling profile">
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
           </div>
-          <pre class="pre-block"><code id="brewfile-code">tap "AtaCanYmc/tap"
-brew "forex-pytory"
-brew "izko-gold-price-api"
-brew "izmir-cli"
-brew "izmir-data"
-brew "lumina"
-brew "resmi-gazete-cli"
-brew "robo-market-search"
-brew "rtfs"
-brew "rubberorca"
-brew "rubberotter"
-brew "rxresume"
-brew "stock-fetcher"
-brew "yargitay-karar-scraper"</code></pre>
+          <div class="test-item">
+            <h3 class="test-heading">Turkish civic and legal data</h3>
+            <p class="profile-desc">Izmir open data, the Official Gazette, Court of Cassation decisions, and gold prices.</p>
+            <p class="profile-items"><code>izmir-cli</code>, <code>resmi-gazete-cli</code>, <code>yargitay-karar-scraper</code>, <code>izko-gold-price-api</code></p>
+            <div class="code-line">
+              <code id="cmd-profile-civic-tr">curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.civic-tr | brew bundle --file=-</code>
+              <button class="copy-btn" type="button" data-copy-target="cmd-profile-civic-tr" aria-label="Copy install command for the Turkish civic and legal data profile">
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+          </div>
+          <div class="test-item">
+            <h3 class="test-heading">USB HID hardware</h3>
+            <p class="profile-desc">CLIs and SDKs for ESP32-S3 and ATmega32U4 keystroke devices.</p>
+            <p class="profile-items"><code>rubberorca</code>, <code>rubberotter</code></p>
+            <div class="code-line">
+              <code id="cmd-profile-hardware">curl -fsSL https://raw.githubusercontent.com/AtaCanYmc/homebrew-tap/main/Brewfile.hardware | brew bundle --file=-</code>
+              <button class="copy-btn" type="button" data-copy-target="cmd-profile-hardware" aria-label="Copy install command for the USB HID hardware profile">
+                <span class="copy-text">Copy</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="run-command-box">
-          <span class="block-label">Install all items declared in your Brewfile:</span>
-          <div class="code-line">
-            <code id="cmd-brew-bundle">brew bundle</code>
-            <button class="copy-btn" type="button" data-copy-target="cmd-brew-bundle" aria-label="Copy brew bundle command">
-              <span class="copy-text">Copy</span>
-            </button>
-          </div>
-        </div>
+        <p class="profile-note">Not every formula can sit side by side: <code>izmir-cli</code> and <code>izmir-data</code> both ship <code>izmir-mcp</code>, and <code>rxresume</code> and <code>rxresume-js</code> both ship <code>rxresume</code>. Install one of each pair.</p>
       </div>
     </section>
 
@@ -1316,7 +1328,8 @@ brew "yargitay-karar-scraper"</code></pre>
       </div>
       <div class="footer-links">
         <a href="https://github.com/AtaCanYmc/homebrew-tap" class="footer-link" target="_blank" rel="noopener noreferrer">Tap Repository</a>
-        <a href="https://github.com/AtaCanYmc/lumina" class="footer-link" target="_blank" rel="noopener noreferrer">Lumina Upstream</a>
+        <a href="architecture.html" class="footer-link">Architecture</a>
+        <a href="https://github.com/AtaCanYmc/homebrew-tap/issues/new/choose" class="footer-link" target="_blank" rel="noopener noreferrer">Report an Issue</a>
         <a href="https://brew.sh" class="footer-link" target="_blank" rel="noopener noreferrer">Homebrew Docs</a>
       </div>
     </div>

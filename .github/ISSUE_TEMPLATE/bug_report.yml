@@ -13,8 +13,22 @@ body:
       label: Affected Formula
       description: Select the formula experiencing issues.
       options:
+        - forex-pytory
+        - home-lite-llm
+        - izko-gold-price-api
+        - izmir-cli
+        - izmir-data
         - lumina
+        - reels-wiki
+        - resmi-gazete-cli
         - robo-market-search
+        - rtfs
+        - rubberorca
+        - rubberotter
+        - rxresume
+        - rxresume-js
+        - stock-fetcher
+        - yargitay-karar-scraper
         - other / tap infrastructure
     validations:
       required: true

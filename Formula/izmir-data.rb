@@ -13,6 +13,8 @@ class IzmirData < Formula
 
   depends_on "python@3.12"
 
+  conflicts_with "izmir-cli", because: "both install an `izmir-mcp` binary"
+
   def install
     system "python3.12", "-m", "venv", libexec
     system libexec/"bin/pip", "install", "-v", "--upgrade", "pip"
