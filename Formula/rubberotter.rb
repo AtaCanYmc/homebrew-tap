@@ -3,8 +3,8 @@ class Rubberotter < Formula
 
   desc "ATmega32U4 USB HID CLI, Python SDK, and MCP server over BLE and USB Serial"
   homepage "https://github.com/AtaCanYmc/RubberOtter"
-  url "https://github.com/AtaCanYmc/RubberOtter/archive/refs/tags/rubber-otter-v1.7.0.tar.gz"
-  sha256 "b8bcb03cb635d341a582bbb7a275e313e65e90141dde414ef31995c2d217287d"
+  url "https://github.com/AtaCanYmc/RubberOtter/archive/refs/tags/rubber-otter-v1.8.0.tar.gz"
+  sha256 "29958340ae423cb374ecd3b549bde270de27a20c6ac8633fadfed4d87258b179"
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/RubberOtter.git", branch: "main"
 
