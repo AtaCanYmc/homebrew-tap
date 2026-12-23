@@ -10,8 +10,24 @@
   <meta property="og:description" content="16 standalone CLI and MCP formulae for macOS and Linux.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://atacanymc.github.io/homebrew-tap/">
+  <meta property="og:image" content="https://atacanymc.github.io/homebrew-tap/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AtaCanYmc Homebrew tap: CLI tools and MCP servers for macOS and Linux">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://atacanymc.github.io/homebrew-tap/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // Apply the saved theme before first paint, so the page doesn't flash the wrong one.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('tap_theme_preference'); } catch (err) { /* storage blocked */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -31,6 +47,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#formulae">Skip to formulae</a>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
@@ -95,11 +112,11 @@
         </div>
         <h1 class="hero-title">CLI tools and MCP servers, one <code class="hero-code">brew tap</code> away</h1>
         <p class="hero-description">
-          Command-line tools for Turkish civic and legal data, markets, AI workflows, and USB HID hardware, maintained by Ata Can Yaymacı. Each installs into its own isolated environment and tracks upstream releases automatically.
+          Command-line tools for Turkish civic and legal data, markets, AI workflows, and USB HID hardware, maintained by Ata Can Yaymacı. Each one installs into its own isolated environment, and upstream releases are checked daily.
         </p>
         <dl class="hero-stats">
           <div class="hero-stat"><dt>Formulae</dt><dd data-stat="formulae">16</dd></div>
-          <div class="hero-stat"><dt>MCP servers</dt><dd data-stat="mcp">10</dd></div>
+          <div class="hero-stat"><dt>MCP servers</dt><dd data-stat="mcp">5</dd></div>
           <div class="hero-stat"><dt>Platforms</dt><dd>macOS &amp; Linux</dd></div>
           <div class="hero-stat"><dt>Upstream checks</dt><dd>Daily</dd></div>
         </dl>
@@ -141,12 +158,24 @@
           </div>
           <div class="search-wrapper">
             <label for="formula-search" class="visually-hidden">Search formulae</label>
-            <input type="search" id="formula-search" class="search-input" placeholder="Filter formula (e.g. lumina, 3d, lithophane)..." autocomplete="off">
+            <input type="search" id="formula-search" class="search-input" placeholder="Search by name or topic" aria-keyshortcuts="/" autocomplete="off">
             <div class="view-toggle" role="group" aria-label="View mode">
               <button type="button" class="view-btn active" data-view="cards" aria-pressed="true">Cards</button>
               <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
             </div>
           </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-chips" role="group" aria-label="Filter by category">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="civic" aria-pressed="false">Turkish public data</button>
+            <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI and media</button>
+            <button type="button" class="chip" data-filter="hardware" aria-pressed="false">Hardware and 3D</button>
+            <button type="button" class="chip" data-filter="work" aria-pressed="false">Finance and career</button>
+            <button type="button" class="chip" data-filter="mcp" aria-pressed="false">Has MCP server</button>
+          </div>
+          <p class="result-count" id="result-count" role="status"></p>
         </div>
 
         <div id="builder-panel" class="builder-panel" hidden>
@@ -166,7 +195,7 @@
 
         <div class="formula-grid" id="formula-list">
           <!-- Forex Pytory Formula Card -->
-          <article class="formula-card" data-name="forex-pytory" data-keywords="forex pytory calendar economic mcp fin finance market crypto news scraper python cli">
+          <article class="formula-card" id="forex-pytory" data-category="work" data-name="forex-pytory" data-keywords="forex pytory calendar economic mcp fin finance market crypto news scraper python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">forex-pytory</h3>
@@ -184,8 +213,10 @@
             </div>
 
             <p class="card-desc">
-              Economic calendar scraper CLI and MCP server across financial markets. Extracts and normalizes macroeconomic calendar events from ForexFactory, CryptoCraft, EnergyExch, and MetalsMine.
+              Economic calendar scraper CLI across financial markets. Extracts and normalizes macroeconomic calendar events from ForexFactory, CryptoCraft, EnergyExch, and MetalsMine.
             </p>
+
+            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -197,12 +228,15 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for forex-pytory</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
                 <li class="dep-item">cryptography</li>
                 <li class="dep-item">numpy</li>
+                <li class="dep-item">python@3.12</li>
               </ul>
             </div>
 
@@ -217,26 +251,20 @@
                   </button>
                 </div>
               </div>
-              <div class="example-item">
-                <span class="example-comment"># Start FastMCP server</span>
-                <div class="code-line">
-                  <code id="cmd-ex-forex-mcp">forex-mcp</code>
-                  <button class="copy-btn" type="button" data-copy-target="cmd-ex-forex-mcp" aria-label="Copy forex MCP example command">
-                    <span class="copy-text">Copy</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="card-footer">
+              <a href="#forex-pytory" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/forex-pytory.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/forex-pytory.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Home LiteLLM Formula Card -->
-          <article class="formula-card" data-name="home-lite-llm" data-keywords="home lite llm hlm litellm gateway ai routing cli">
+          <article class="formula-card" id="home-lite-llm" data-category="ai" data-name="home-lite-llm" data-keywords="home lite llm hlm litellm gateway ai routing cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">home-lite-llm</h3>
@@ -267,6 +295,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for home-lite-llm</span></summary>
+              <div class="card-more-body">
             <div class="examples-group">
               <span class="examples-title">CLI Examples:</span>
               <div class="example-item">
@@ -281,14 +312,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#home-lite-llm" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/home-lite-llm.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/home-lite-llm.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- IZKO Gold Price API Formula Card -->
-          <article class="formula-card" data-name="izko-gold-price-api" data-keywords="izko gold altin currency rates izmir jewelers chamber playwright rest mcp python cli">
+          <article class="formula-card" id="izko-gold-price-api" data-category="civic" data-name="izko-gold-price-api" data-keywords="izko gold altin currency rates izmir jewelers chamber playwright rest mcp python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">izko-gold-price-api</h3>
@@ -319,10 +353,14 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for izko-gold-price-api</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">node</li>
+                <li class="dep-item">python@3.14</li>
               </ul>
             </div>
 
@@ -349,14 +387,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#izko-gold-price-api" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/izko-gold-price-api.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/izko-gold-price-api.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Izmir CLI Formula Card -->
-          <article class="formula-card" data-name="izmir-cli" data-keywords="izmir cli open data belediye ulasim eshot nodejs mcp">
+          <article class="formula-card" id="izmir-cli" data-category="civic" data-name="izmir-cli" data-keywords="izmir cli open data belediye ulasim eshot nodejs mcp">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">izmir-cli</h3>
@@ -374,8 +415,10 @@
             </div>
 
             <p class="card-desc">
-              Izmir Buyuksehir Belediyesi Acik Veri Portali CLI Araci. Toplu ulasim, nobetci eczaneler ve acik belediye verilerini sorgulayan Node.js tabanli CLI ve MCP araci.
+              Izmir Buyuksehir Belediyesi Acik Veri Portali CLI Araci. Toplu ulasim, nobetci eczaneler ve acik belediye verilerini sorgulayan Node.js tabanli CLI araci.
             </p>
+
+            <p class="card-notice"><strong>Known issue:</strong> The installed commands exit without output in the packaged version. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -387,6 +430,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for izmir-cli</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -405,26 +451,20 @@
                   </button>
                 </div>
               </div>
-              <div class="example-item">
-                <span class="example-comment"># Start the MCP server for AI integration</span>
-                <div class="code-line">
-                  <code id="cmd-ex-izmir-mcp">izmir-cli mcp</code>
-                  <button class="copy-btn" type="button" data-copy-target="cmd-ex-izmir-mcp" aria-label="Copy izmir MCP example command">
-                    <span class="copy-text">Copy</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="card-footer">
+              <a href="#izmir-cli" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/izmir-cli.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/izmir-cli.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Izmir Data Formula Card -->
-          <article class="formula-card" data-name="izmir-data" data-keywords="izmir data open data belediye eczane eshot python fastmcp mcp cli">
+          <article class="formula-card" id="izmir-data" data-category="civic" data-name="izmir-data" data-keywords="izmir data open data belediye eczane eshot python fastmcp mcp cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">izmir-data</h3>
@@ -455,10 +495,16 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for izmir-data</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">cryptography</li>
+                <li class="dep-item">libyaml</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
               </ul>
             </div>
 
@@ -485,14 +531,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#izmir-data" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/izmir-data.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/izmir-data.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Lumina Formula Card -->
-          <article class="formula-card" data-name="lumina" data-keywords="lumina 3d lithophane spiral betty stl art python generator image raster">
+          <article class="formula-card" id="lumina" data-category="hardware" data-name="lumina" data-keywords="lumina 3d lithophane spiral betty stl art python generator image raster">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">lumina</h3>
@@ -523,12 +572,15 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for lumina</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
                 <li class="dep-item">numpy</li>
                 <li class="dep-item">opencv</li>
+                <li class="dep-item">python@3.12</li>
               </ul>
             </div>
 
@@ -555,14 +607,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#lumina" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/lumina.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/lumina.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Reels Wiki Formula Card -->
-          <article class="formula-card" data-name="reels-wiki" data-keywords="reels wiki instagram obsidian llm notes sync python cli">
+          <article class="formula-card" id="reels-wiki" data-category="ai" data-name="reels-wiki" data-keywords="reels wiki instagram obsidian llm notes sync python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">reels-wiki</h3>
@@ -583,6 +638,8 @@
               Turn saved Instagram Reels into atomic Obsidian LLM Wiki notes.
             </p>
 
+            <p class="card-notice"><strong>Known issue:</strong> The packaged version is missing Python dependencies and does not start. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
+
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -593,6 +650,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for reels-wiki</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -614,14 +674,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#reels-wiki" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/reels-wiki.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/reels-wiki.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Resmi Gazete CLI Formula Card -->
-          <article class="formula-card" data-name="resmi-gazete-cli" data-keywords="resmi gazete karar kanun teblig ilan mevzuat fastmcp scraper python cli">
+          <article class="formula-card" id="resmi-gazete-cli" data-category="civic" data-name="resmi-gazete-cli" data-keywords="resmi gazete karar kanun teblig ilan mevzuat fastmcp scraper python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">resmi-gazete-cli</h3>
@@ -642,6 +705,8 @@
               T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve FastMCP Sunucusu. Resmi Gazete içeriklerini yapısal formatta çeker ve yapay zeka ajanlarına aktarır.
             </p>
 
+            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
+
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -652,11 +717,14 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for resmi-gazete-cli</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
                 <li class="dep-item">cryptography</li>
+                <li class="dep-item">python@3.12</li>
               </ul>
             </div>
 
@@ -683,14 +751,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#resmi-gazete-cli" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/resmi-gazete-cli.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/resmi-gazete-cli.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Robo Market Search Formula Card -->
-          <article class="formula-card" data-name="robo-market-search" data-keywords="robo market search elektronik sepet optimizasyon robotistan samm market direnc komponent python cli">
+          <article class="formula-card" id="robo-market-search" data-category="hardware" data-name="robo-market-search" data-keywords="robo market search elektronik sepet optimizasyon robotistan samm market direnc komponent python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">robo-market-search</h3>
@@ -711,6 +782,8 @@
               Turkiye elektronik market arama motoru ve sepet optimizasyon CLI. Robotistan, SAMM Market ve Direnc.net uzerinde anlik fiyat karsilastirmasi ve sepet optimizasyonu saglar.
             </p>
 
+            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
+
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -721,6 +794,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for robo-market-search</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -751,14 +827,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#robo-market-search" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/robo-market-search.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/robo-market-search.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- RTFS Formula Card -->
-          <article class="formula-card" data-name="rtfs" data-keywords="rtfs screenplay script movie tv fountain imsdb scriptslug pymupdf fastmcp mcp python cli">
+          <article class="formula-card" id="rtfs" data-category="ai" data-name="rtfs" data-keywords="rtfs screenplay script movie tv fountain imsdb scriptslug pymupdf fastmcp mcp python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">rtfs</h3>
@@ -789,10 +868,18 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for rtfs</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">cryptography</li>
+                <li class="dep-item">libyaml</li>
+                <li class="dep-item">pillow</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">pymupdf</li>
+                <li class="dep-item">python@3.15</li>
               </ul>
             </div>
 
@@ -819,14 +906,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#rtfs" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rtfs.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/rtfs.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- RubberOrca Formula Card -->
-          <article class="formula-card" data-name="rubberorca" data-keywords="rubberorca esp32 esp32-s3 usb hid otg bluetooth ble keyboard mouse mcp python cli">
+          <article class="formula-card" id="rubberorca" data-category="hardware" data-name="rubberorca" data-keywords="rubberorca esp32 esp32-s3 usb hid otg bluetooth ble keyboard mouse mcp python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">rubberorca</h3>
@@ -857,6 +947,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for rubberorca</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -887,14 +980,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#rubberorca" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rubberorca.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/rubberorca.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- RubberOtter Formula Card -->
-          <article class="formula-card" data-name="rubberotter" data-keywords="rubberotter atmega32u4 usb hid keystroke mouse injection serial ble mcp python cli">
+          <article class="formula-card" id="rubberotter" data-category="hardware" data-name="rubberotter" data-keywords="rubberotter atmega32u4 usb hid keystroke mouse injection serial ble mcp python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">rubberotter</h3>
@@ -912,8 +1008,10 @@
             </div>
 
             <p class="card-desc">
-              ATmega32U4 USB HID CLI, Python SDK, and MCP server over BLE and USB Serial. Automated keystroke execution, keyboard injection, and mouse simulation.
+              ATmega32U4 USB HID CLI and Python SDK over BLE and USB Serial. Automated keystroke execution, keyboard injection, and mouse simulation.
             </p>
+
+            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -925,6 +1023,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for rubberotter</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -946,14 +1047,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#rubberotter" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rubberotter.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/rubberotter.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Rxresume Formula Card -->
-          <article class="formula-card" data-name="rxresume" data-keywords="rxresume reactive resume cv cover letters jobs applications fastmcp mcp ats export pdf python cli">
+          <article class="formula-card" id="rxresume" data-category="work" data-name="rxresume" data-keywords="rxresume reactive resume cv cover letters jobs applications fastmcp mcp ats export pdf python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">rxresume</h3>
@@ -971,7 +1075,7 @@
             </div>
 
             <p class="card-desc">
-              Reactive Resume CLI, Python API client, and FastMCP server. Manage resumes, cover letters, job applications, document trash, and ATS matching directly from your terminal or AI client.
+              Reactive Resume CLI and Python API client. Manage resumes, cover letters, job applications, document trash, and ATS matching directly from your terminal.
             </p>
 
             <div class="install-block">
@@ -984,12 +1088,15 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for rxresume</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.14</li>
-                <li class="dep-item">pydantic</li>
                 <li class="dep-item">certifi</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
               </ul>
             </div>
 
@@ -1004,26 +1111,20 @@
                   </button>
                 </div>
               </div>
-              <div class="example-item">
-                <span class="example-comment"># Run FastMCP server via stdio</span>
-                <div class="code-line">
-                  <code id="cmd-ex-rxresume-mcp">rxresume mcp --transport stdio</code>
-                  <button class="copy-btn" type="button" data-copy-target="cmd-ex-rxresume-mcp" aria-label="Copy rxresume MCP command">
-                    <span class="copy-text">Copy</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="card-footer">
+              <a href="#rxresume" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rxresume.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/rxresume.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Rxresume-JS Formula Card -->
-          <article class="formula-card" data-name="rxresume-js" data-keywords="rxresume-js reactive resume typescript sdk cli mcp server node">
+          <article class="formula-card" id="rxresume-js" data-category="work" data-name="rxresume-js" data-keywords="rxresume-js reactive resume typescript sdk cli mcp server node">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">rxresume-js</h3>
@@ -1041,8 +1142,10 @@
             </div>
 
             <p class="card-desc">
-              TypeScript SDK, CLI, and MCP server for Reactive Resume v6.1.1.
+              TypeScript SDK and CLI for Reactive Resume v6.1.1.
             </p>
+
+            <p class="card-notice"><strong>Known issue:</strong> The packaged version installs without its rxresume command. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -1054,6 +1157,9 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for rxresume-js</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
@@ -1075,14 +1181,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#rxresume-js" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/rxresume-js.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/rxresume-js.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Stock Fetcher Formula Card -->
-          <article class="formula-card" data-name="stock-fetcher" data-keywords="stock fetcher images photography pexels pixabay unsplash flickr search download python cli">
+          <article class="formula-card" id="stock-fetcher" data-category="ai" data-name="stock-fetcher" data-keywords="stock fetcher images photography pexels pixabay unsplash flickr search download python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">stock-fetcher</h3>
@@ -1113,10 +1222,14 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for stock-fetcher</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
               </ul>
             </div>
 
@@ -1143,14 +1256,17 @@
             </div>
 
             <div class="card-footer">
+              <a href="#stock-fetcher" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/stock-fetcher.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/stock-fetcher.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
 
           <!-- Yargitay Karar Scraper Formula Card -->
-          <article class="formula-card" data-name="yargitay-karar-scraper" data-keywords="yargitay karar scraper hukuk ictihat daire fastmcp python cli">
+          <article class="formula-card" id="yargitay-karar-scraper" data-category="civic" data-name="yargitay-karar-scraper" data-keywords="yargitay karar scraper hukuk ictihat daire fastmcp python cli">
             <div class="card-header">
               <div class="card-title-group">
                 <h3 class="formula-name">yargitay-karar-scraper</h3>
@@ -1168,7 +1284,7 @@
             </div>
 
             <p class="card-desc">
-              Yargıtay Karar Arama CLI ve FastMCP Sunucusu. Yargıtay emsal kararlarını anahtar kelime, daire ve yıl filtreleriyle arayarak tam metinleri çeker.
+              Yargıtay Karar Arama CLI. Yargıtay emsal kararlarını anahtar kelime, daire ve yıl filtreleriyle arayarak tam metinleri çeker.
             </p>
 
             <div class="install-block">
@@ -1181,11 +1297,14 @@
               </div>
             </div>
 
+            <details class="card-more">
+              <summary>Examples and dependencies<span class="visually-hidden"> for yargitay-karar-scraper</span></summary>
+              <div class="card-more-body">
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
                 <li class="dep-item">cryptography</li>
+                <li class="dep-item">python@3.12</li>
               </ul>
             </div>
 
@@ -1200,22 +1319,16 @@
                   </button>
                 </div>
               </div>
-              <div class="example-item">
-                <span class="example-comment"># Start FastMCP server</span>
-                <div class="code-line">
-                  <code id="cmd-ex-yargitay-mcp">yargitay-karar-mcp</code>
-                  <button class="copy-btn" type="button" data-copy-target="cmd-ex-yargitay-mcp" aria-label="Copy yargitay MCP example command">
-                    <span class="copy-text">Copy</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="card-footer">
+              <a href="#yargitay-karar-scraper" class="view-formula-link">Link to this formula</a>
               <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/Formula/yargitay-karar-scraper.rb" class="view-formula-link" target="_blank" rel="noopener noreferrer">
                 View Formula/yargitay-karar-scraper.rb on GitHub &rarr;
               </a>
             </div>
+              </div>
+            </details>
           </article>
         </div>
 
@@ -1275,6 +1388,7 @@
           </div>
         </div>
 
+        <p class="profile-note">Profiles include some formulae with <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">known issues</a>; <code>brew bundle</code> reports those as failed and installs the rest.</p>
         <p class="profile-note">Not every formula can sit side by side: <code>izmir-cli</code> and <code>izmir-data</code> both ship <code>izmir-mcp</code>, and <code>rxresume</code> and <code>rxresume-js</code> both ship <code>rxresume</code>. Install one of each pair.</p>
       </div>
     </section>
@@ -1329,6 +1443,8 @@
       <div class="footer-links">
         <a href="https://github.com/AtaCanYmc/homebrew-tap" class="footer-link" target="_blank" rel="noopener noreferrer">Tap Repository</a>
         <a href="architecture.html" class="footer-link">Architecture</a>
+        <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/docs/FORMULAE.md" class="footer-link">Formula Reference</a>
+        <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues" class="footer-link">Known Issues</a>
         <a href="https://github.com/AtaCanYmc/homebrew-tap/issues/new/choose" class="footer-link" target="_blank" rel="noopener noreferrer">Report an Issue</a>
         <a href="https://brew.sh" class="footer-link" target="_blank" rel="noopener noreferrer">Homebrew Docs</a>
       </div>

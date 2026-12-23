@@ -36,4 +36,4 @@ brew install --build-from-source AtaCanYmc/tap/<formula>
 - [ ] The formula URL and SHA-256 checksum match the official release tarball.
 - [ ] All virtualenv resource blocks point to immutable PyPI tarballs with explicit SHA-256 hashes.
 - [ ] All formula tests (`brew test`) pass without network access.
-- [ ] New formulae are listed in `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt`, and `make test` passes.
+- [ ] New formulae are listed in `README.md`, `docs/FORMULAE.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt`, and `make test` passes.

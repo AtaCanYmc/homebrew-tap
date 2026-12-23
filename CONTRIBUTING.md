@@ -16,12 +16,14 @@ Ensure you have a functional Homebrew installation on macOS or Linux:
 brew --version
 ```
 
-Clone your fork of the repository locally:
+Homebrew only installs, tests, and audits formulae that belong to a tap, so work in the tap's own clone:
 
 ```bash
-git clone https://github.com/<your-username>/homebrew-tap.git
-cd homebrew-tap
+brew tap AtaCanYmc/tap
+cd "$(brew --repository AtaCanYmc/tap)"
 ```
+
+To open a pull request from a fork, add it as a remote there: `git remote add fork https://github.com/<your-username>/homebrew-tap.git`.
 
 ### 2. Branching Strategy
 
@@ -62,7 +64,7 @@ Homebrew formulae in this tap follow strict quality guidelines:
 
 ### 4. Local Verification Suite
 
-When adding a formula, list it in `README.md` (table of contents, formulae table, details section), `Formula/README.md`, `docs/index.html` (formula card and Brewfile snippet), and `docs/llms.txt`, then run `make sync` to fill in versions and counts and `make test` to confirm nothing is missing.
+When adding a formula, list it in `README.md` (catalog table), `docs/FORMULAE.md` (usage section), `Formula/README.md`, `docs/index.html` (formula card), and `docs/llms.txt`, then run `make sync` to fill in versions, dependencies, and counts and `make test` to confirm nothing is missing.
 
 Run Homebrew's built-in linting and verification commands before committing:
 
@@ -71,10 +73,10 @@ Run Homebrew's built-in linting and verification commands before committing:
 brew audit --strict AtaCanYmc/tap/<formula-name>
 
 # 2. Run formula integration test
-brew test ./Formula/<formula-name>.rb
+brew test AtaCanYmc/tap/<formula-name>
 
 # 3. Test build from source
-brew install --build-from-source ./Formula/<formula-name>.rb
+brew install --build-from-source AtaCanYmc/tap/<formula-name>
 ```
 
 ### 5. Commit Guidelines
@@ -92,4 +94,4 @@ Commits must follow the [Conventional Commits](https://www.conventionalcommits.o
 1. Push your branch to your fork.
 2. Open a Pull Request against the `main` branch of `AtaCanYmc/homebrew-tap`.
 3. Complete the pull request checklist.
-4. Ensure all GitHub Actions CI checks (`brew test-bot`) pass.
+4. Ensure all GitHub Actions CI checks pass, and read the `brew test-bot` log: a formula without a bottle that fails to build or test is reported as `SKIPPED` while the job stays green.

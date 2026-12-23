@@ -43,5 +43,5 @@ To audit or test an individual formula locally:
 brew audit --strict AtaCanYmc/tap/<formula-name>
 
 # Execute formula test block
-brew test Formula/<formula-name>.rb
+brew test AtaCanYmc/tap/<formula-name>
 ```

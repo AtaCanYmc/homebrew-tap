@@ -60,7 +60,7 @@ jobs:
           if ! git diff --quiet; then
             git config user.name "${{ steps.git_setup.outputs.name }}"
             git config user.email "${{ steps.git_setup.outputs.email }}"
-            git add README.md Formula/README.md docs/index.html docs/llms.txt .github/ISSUE_TEMPLATE/bug_report.yml
+            git add README.md docs/FORMULAE.md Formula/README.md docs/index.html docs/llms.txt .github/ISSUE_TEMPLATE/bug_report.yml
             git commit -m "docs: sync formula versions in README and website [skip ci]"
             git push
             # Pushes made with GITHUB_TOKEN start no workflows, so deploy the site explicitly.

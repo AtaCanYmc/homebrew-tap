@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep formula names, versions and counts in the docs in step with Formula/*.rb.
+"""Keep formula names, versions, dependencies and counts in the docs in step with Formula/*.rb.
 
 Also regenerates the formula dropdown in .github/ISSUE_TEMPLATE/bug_report.yml.
 
@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = ("README.md", "Formula/README.md", "docs/index.html", "docs/llms.txt")
+DOCS = ("README.md", "docs/FORMULAE.md", "Formula/README.md", "docs/index.html", "docs/llms.txt")
 BUG_TEMPLATE = ".github/ISSUE_TEMPLATE/bug_report.yml"
 
 
@@ -35,6 +35,34 @@ def formula_versions():
     return versions
 
 
+def runtime_dependencies(name):
+    """Top-level depends_on names, without build-only or platform-specific ones."""
+    text = open(os.path.join(ROOT, "Formula", f"{name}.rb"), encoding="utf-8").read()
+    return re.findall(r'^  depends_on "([^"]+)"$', text, re.M)
+
+
+def sync_reference(content, versions):
+    for name in versions:
+        deps = ", ".join(f"`{dep}`" for dep in runtime_dependencies(name)) or "None"
+        content = re.sub(
+            rf"(^## {re.escape(name)}\n(?:(?!## ).*\n)*?- \*\*Dependencies\*\*: ).*",
+            lambda m: m.group(1) + deps,
+            content,
+            flags=re.M,
+        )
+    return content
+
+
+def sync_card_dependencies(content, name):
+    items = "".join(f'                <li class="dep-item">{dep}</li>\n' for dep in runtime_dependencies(name))
+    return re.sub(
+        rf'(data-name="{re.escape(name)}"(?:(?!</article>).)*?<ul class="dep-list">\n).*?( *</ul>)',
+        lambda m: m.group(1) + items + m.group(2),
+        content,
+        flags=re.S,
+    )
+
+
 def sync_markdown_table(content, versions):
     for name, ver in versions.items():
         if ver:
@@ -47,6 +75,8 @@ def sync_markdown_table(content, versions):
 
 
 def sync_html(content, versions):
+    for name in versions:
+        content = sync_card_dependencies(content, name)
     for name, ver in versions.items():
         if ver:
             content = re.sub(
@@ -82,6 +112,7 @@ def sync_llms(content, versions):
 
 SYNCERS = {
     "README.md": sync_markdown_table,
+    "docs/FORMULAE.md": sync_reference,
     "Formula/README.md": sync_markdown_table,
     "docs/index.html": sync_html,
     "docs/llms.txt": sync_llms,
@@ -103,7 +134,7 @@ def main():
         new = SYNCERS[doc](old, versions)
         if new != old:
             if check:
-                stale.append(f"{doc}: versions or formula count out of date (run: make sync)")
+                stale.append(f"{doc}: versions, dependencies or formula count out of date (run: make sync)")
             else:
                 open(path, "w", encoding="utf-8").write(new)
                 print(f"updated {doc}")
