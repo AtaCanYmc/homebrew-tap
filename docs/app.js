@@ -210,11 +210,17 @@ const safeStorage = {
   // 5. Interactive Install & MCP Config Builder
   // Only servers that answer an MCP initialize request as packaged by this tap.
   const MCP_SERVERS = {
+    'forex-pytory': { command: 'forex-mcp' },
     'izko-gold-price-api': { command: 'izko-gold-price-mcp' },
+    'izmir-cli': { command: 'izmir-mcp' },
     'izmir-data': { command: 'izmir-mcp' },
+    'reels-wiki': { command: 'reels-wiki-mcp', env: { REELS_WIKI_VAULT: '/path/to/vault' } },
     'resmi-gazete-cli': { command: 'resmi-gazete-mcp' },
+    'robo-market-search': { command: 'robo-mcp' },
     'rtfs': { command: 'rtfs', args: ['mcp', '--transport', 'stdio'] },
-    'rubberorca': { command: 'rubberorca-mcp' }
+    'rubberorca': { command: 'rubberorca-mcp' },
+    'rxresume': { command: 'rxresume-mcp' },
+    'yargitay-karar-scraper': { command: 'yargitay-karar-mcp' }
   };
 
   // Pairs that install a binary with the same name; Homebrew links only one of each.

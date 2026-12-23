@@ -116,7 +116,7 @@
         </p>
         <dl class="hero-stats">
           <div class="hero-stat"><dt>Formulae</dt><dd data-stat="formulae">16</dd></div>
-          <div class="hero-stat"><dt>MCP servers</dt><dd data-stat="mcp">5</dd></div>
+          <div class="hero-stat"><dt>MCP servers</dt><dd data-stat="mcp">11</dd></div>
           <div class="hero-stat"><dt>Platforms</dt><dd>macOS &amp; Linux</dd></div>
           <div class="hero-stat"><dt>Upstream checks</dt><dd>Daily</dd></div>
         </dl>
@@ -216,8 +216,6 @@
               Economic calendar scraper CLI across financial markets. Extracts and normalizes macroeconomic calendar events from ForexFactory, CryptoCraft, EnergyExch, and MetalsMine.
             </p>
 
-            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
-
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -234,9 +232,12 @@
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
+                <li class="dep-item">certifi</li>
                 <li class="dep-item">cryptography</li>
                 <li class="dep-item">numpy</li>
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -417,8 +418,6 @@
             <p class="card-desc">
               Izmir Buyuksehir Belediyesi Acik Veri Portali CLI Araci. Toplu ulasim, nobetci eczaneler ve acik belediye verilerini sorgulayan Node.js tabanli CLI araci.
             </p>
-
-            <p class="card-notice"><strong>Known issue:</strong> The installed commands exit without output in the packaged version. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -638,8 +637,6 @@
               Turn saved Instagram Reels into atomic Obsidian LLM Wiki notes.
             </p>
 
-            <p class="card-notice"><strong>Known issue:</strong> The packaged version is missing Python dependencies and does not start. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
-
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -656,7 +653,12 @@
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">certifi</li>
+                <li class="dep-item">cryptography</li>
+                <li class="dep-item">libyaml</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -705,8 +707,6 @@
               T.C. Resmi Gazete Karar, Kanun ve İlan Scraper, CLI ve FastMCP Sunucusu. Resmi Gazete içeriklerini yapısal formatta çeker ve yapay zeka ajanlarına aktarır.
             </p>
 
-            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
-
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -723,8 +723,11 @@
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
+                <li class="dep-item">certifi</li>
                 <li class="dep-item">cryptography</li>
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -782,8 +785,6 @@
               Turkiye elektronik market arama motoru ve sepet optimizasyon CLI. Robotistan, SAMM Market ve Direnc.net uzerinde anlik fiyat karsilastirmasi ve sepet optimizasyonu saglar.
             </p>
 
-            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
-
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -800,7 +801,13 @@
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">certifi</li>
+                <li class="dep-item">cffi</li>
+                <li class="dep-item">cryptography</li>
+                <li class="dep-item">curl-impersonate</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -1011,8 +1018,6 @@
               ATmega32U4 USB HID CLI and Python SDK over BLE and USB Serial. Automated keystroke execution, keyboard injection, and mouse simulation.
             </p>
 
-            <p class="card-notice"><strong>Known issue:</strong> The current version does not build from source in CI. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
-
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
               <div class="code-line">
@@ -1095,8 +1100,11 @@
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
                 <li class="dep-item">certifi</li>
+                <li class="dep-item">cryptography</li>
+                <li class="dep-item">libyaml</li>
                 <li class="dep-item">pydantic</li>
                 <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -1144,8 +1152,6 @@
             <p class="card-desc">
               TypeScript SDK and CLI for Reactive Resume v6.1.1.
             </p>
-
-            <p class="card-notice"><strong>Known issue:</strong> The packaged version installs without its rxresume command. <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">Details</a></p>
 
             <div class="install-block">
               <span class="block-label">Single-command install:</span>
@@ -1303,8 +1309,11 @@
             <div class="dependencies-group">
               <span class="dep-title">Dependencies:</span>
               <ul class="dep-list">
+                <li class="dep-item">certifi</li>
                 <li class="dep-item">cryptography</li>
-                <li class="dep-item">python@3.12</li>
+                <li class="dep-item">pydantic</li>
+                <li class="dep-item">python@3.14</li>
+                <li class="dep-item">rpds-py</li>
               </ul>
             </div>
 
@@ -1388,7 +1397,6 @@
           </div>
         </div>
 
-        <p class="profile-note">Profiles include some formulae with <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues">known issues</a>; <code>brew bundle</code> reports those as failed and installs the rest.</p>
         <p class="profile-note">Not every formula can sit side by side: <code>izmir-cli</code> and <code>izmir-data</code> both ship <code>izmir-mcp</code>, and <code>rxresume</code> and <code>rxresume-js</code> both ship <code>rxresume</code>. Install one of each pair.</p>
       </div>
     </section>
@@ -1444,7 +1452,6 @@
         <a href="https://github.com/AtaCanYmc/homebrew-tap" class="footer-link" target="_blank" rel="noopener noreferrer">Tap Repository</a>
         <a href="architecture.html" class="footer-link">Architecture</a>
         <a href="https://github.com/AtaCanYmc/homebrew-tap/blob/main/docs/FORMULAE.md" class="footer-link">Formula Reference</a>
-        <a href="https://github.com/AtaCanYmc/homebrew-tap#known-issues" class="footer-link">Known Issues</a>
         <a href="https://github.com/AtaCanYmc/homebrew-tap/issues/new/choose" class="footer-link" target="_blank" rel="noopener noreferrer">Report an Issue</a>
         <a href="https://brew.sh" class="footer-link" target="_blank" rel="noopener noreferrer">Homebrew Docs</a>
       </div>

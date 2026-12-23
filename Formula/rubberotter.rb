@@ -8,6 +8,8 @@ class Rubberotter < Formula
   license "Apache-2.0"
   head "https://github.com/AtaCanYmc/RubberOtter.git", branch: "main"
 
+  # bleak builds with uv_build, which PyPI ships as Rust source.
+  depends_on "rust" => :build
   depends_on "python@3.12"
 
   on_macos do
@@ -85,6 +87,9 @@ class Rubberotter < Formula
   end
 
   def install
+    # pyobjc calls /usr/bin/xcrun directly, which can pick a newer SDK than the one
+    # Homebrew compiles against. Point it at the same developer directory.
+    ENV["DEVELOPER_DIR"] = ENV["HOMEBREW_DEVELOPER_DIR"] if OS.mac?
     venv = virtualenv_create(libexec, "python3.12")
     venv.pip_install resources
     venv.pip_install_and_link buildpath/"python"

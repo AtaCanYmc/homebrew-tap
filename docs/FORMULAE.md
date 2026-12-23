@@ -8,8 +8,6 @@ The dependency lines are generated from `Formula/*.rb` by `make sync`.
 
 ## forex-pytory
 
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
-
 `forex-pytory` extracts and normalizes macroeconomic calendar events from ForexFactory, CryptoCraft, EnergyExch, and MetalsMine via a CLI.
 
 ```bash
@@ -21,9 +19,12 @@ forex-scraper --source forex --format table
 
 # Query specific market and historical date
 forex-scraper --source crypto --date 2026-05-20 --format table
+
+# Run the MCP server over stdio
+forex-mcp
 ```
 
-- **Dependencies**: `cryptography`, `numpy`, `python@3.12`
+- **Dependencies**: `certifi`, `cryptography`, `numpy`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/forex-pytory](https://github.com/AtaCanYmc/forex-pytory)
 
 ## home-lite-llm
@@ -62,8 +63,6 @@ izko-gold-price-mcp
 
 ## izmir-cli
 
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
-
 `izmir-cli` queries Izmir Metropolitan Municipality Open Data Portal datasets, transportation schedules, and municipal services via a Node.js CLI.
 
 ```bash
@@ -74,6 +73,9 @@ izmir --help
 # Query duty pharmacies or search CKAN catalog
 izmir get nobetcieczaneler
 izmir search otopark --format json
+
+# Run the MCP server over stdio
+izmir-mcp
 ```
 
 - **Dependencies**: `node`
@@ -122,28 +124,26 @@ lumina view model.stl
 
 ## reels-wiki
 
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
-
 `reels-wiki` turns saved Instagram Reels into atomic Obsidian LLM Wiki notes.
 
 ```bash
 # Verify installation and inspect available commands
 reels-sync --help
+
+# Run the MCP server over stdio against your Obsidian vault
+REELS_WIKI_VAULT=~/vault reels-wiki-mcp
 ```
 
-- **Dependencies**: `python@3.12`
+- **Dependencies**: `certifi`, `cryptography`, `libyaml`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/reels-wiki](https://github.com/AtaCanYmc/reels-wiki)
 
 ## resmi-gazete-cli
-
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
 
 `resmi-gazete-cli` extracts and indexes official decisions, laws, and announcements from T.C. Resmi Gazete via CLI and FastMCP server.
 
 ```bash
 # Verify installation and inspect available commands
 resmi-gazete-cli --help
-resmi-gazete-mcp --help
 
 # Fetch today's official gazette issue
 resmi-gazete-cli daily
@@ -155,12 +155,10 @@ resmi-gazete-cli search -k "anapara"
 resmi-gazete-mcp
 ```
 
-- **Dependencies**: `cryptography`, `python@3.12`
+- **Dependencies**: `certifi`, `cryptography`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/resmi-gazete-cli](https://github.com/AtaCanYmc/resmi-gazete-cli)
 
 ## robo-market-search
-
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
 
 Robo Market Search queries 6 Turkish electronic component retailers and computes optimized shopping carts.
 
@@ -173,9 +171,12 @@ robo-search "esp32-wroom"
 
 # Search with cart optimization filters
 robo-search "raspberry pi 5"
+
+# Run the MCP server over stdio
+robo-mcp
 ```
 
-- **Dependencies**: `python@3.12`
+- **Dependencies**: `certifi`, `cffi`, `cryptography`, `curl-impersonate`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/robo-market-search](https://github.com/AtaCanYmc/robo-market-search)
 
 ## rtfs
@@ -224,8 +225,6 @@ rubberorca-mcp
 
 ## rubberotter
 
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
-
 `rubberotter` delivers ATmega32U4 USB HID keystroke and mouse emulation through a CLI and Python SDK over BLE and USB Serial.
 
 ```bash
@@ -258,14 +257,15 @@ rxresume resumes list
 
 # Export a resume to PDF, DOCX, Markdown or JSON
 rxresume resumes export <resume-id> --format pdf --output cv.pdf
+
+# Run the MCP server over stdio
+rxresume-mcp
 ```
 
-- **Dependencies**: `certifi`, `pydantic`, `python@3.14`
+- **Dependencies**: `certifi`, `cryptography`, `libyaml`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/reactive-resume-api-client-py](https://github.com/AtaCanYmc/reactive-resume-api-client-py)
 
 ## rxresume-js
-
-> **Known issue:** the packaged version does not work yet. See [Known Issues](../README.md#known-issues).
 
 TypeScript SDK and CLI for Reactive Resume v6.1.1.
 
@@ -311,7 +311,10 @@ yargitay-karar-cli detailed-search --kelime "dolandırıcılık" --daire "11. Ce
 
 # Pull full text by decision ID
 yargitay-karar-cli detail --id "120109100"
+
+# Run the MCP server over stdio
+yargitay-karar-mcp
 ```
 
-- **Dependencies**: `cryptography`, `python@3.12`
+- **Dependencies**: `certifi`, `cryptography`, `pydantic`, `python@3.14`, `rpds-py`
 - **Upstream**: [AtaCanYmc/yargitay-karar-scraper](https://github.com/AtaCanYmc/yargitay-karar-scraper)
