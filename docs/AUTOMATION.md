@@ -14,6 +14,12 @@ This document describes the automated workflows, local `Makefile` targets, and c
 | [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) | `push` (`main`), `pull_request` | Runs `make test` (`docs-sync` job) and `brew test-bot` on macOS and Ubuntu | `contents: read` |
 | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | `push` (`main` / `docs/`) | Deploys `docs/` to GitHub Pages | `pages: write`, `id-token: write` |
 
+## Reading `brew test-bot` Results
+
+A green `test-bot` job does not prove that a formula works. This tap ships no bottles, and `brew test-bot` only reports a build or test failure of an unbottled formula as `SKIPPED`, without failing the job. Before merging a bump, search the job log for `did not build` and `Skipped or failed formulae`.
+
+Pull requests opened by `github-actions[bot]` also wait for a maintainer to approve their workflow run. Until then the checks show as `action_required`.
+
 ## Upstream `repository_dispatch` Contract
 
 Upstream repositories can trigger `bump-formula.yml` on release by sending a `repository_dispatch` event with a fine-grained PAT (`COMMITTER_TOKEN`) scoped to `AtaCanYmc/homebrew-tap`:
@@ -53,9 +59,10 @@ Upstream repositories can trigger `bump-formula.yml` on release by sending a `re
 | `make audit` | `brew audit --strict --tap=AtaCanYmc/tap` | Runs strict Homebrew audit on the installed tap (Homebrew no longer audits file paths) |
 | `make livecheck` | `brew livecheck --tap=AtaCanYmc/tap` | Checks upstream versions against formulae |
 | `make js-check` | `node --check docs/app.js` | Validates showcase JavaScript syntax |
+| `make social` | Chrome headless screenshot | Renders `scripts/social-card.html` to `docs/social-card.png`, the link preview image |
 | `make diagram` | Chrome headless screenshot | Renders `docs/architecture.html` to `docs/architecture.png` |
-| `make docs-check` | `python3 scripts/sync_docs.py --check` | Fails if a formula is missing from `README.md`, `Formula/README.md`, `docs/index.html` or `docs/llms.txt`; warns on stale versions or counts (`--strict` makes those fail too) |
-| `make sync` | `python3 scripts/sync_docs.py` | Rewrites versions and formula counts in those four files, and the formula dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`, from `Formula/*.rb` |
+| `make docs-check` | `python3 scripts/sync_docs.py --check` | Fails if a formula is missing from `README.md`, `Formula/README.md`, `docs/FORMULAE.md`, `docs/index.html` or `docs/llms.txt`; warns on stale versions, dependencies or counts (`--strict` makes those fail too) |
+| `make sync` | `python3 scripts/sync_docs.py` | Rewrites versions, dependencies and formula counts in those files, and the formula dropdown in `.github/ISSUE_TEMPLATE/bug_report.yml`, from `Formula/*.rb` |
 | `make test` | `syntax` + `js-check` + `docs-check` | What the CI `docs-sync` job runs |
 
 ## Formula Bump Guide

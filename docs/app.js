@@ -132,61 +132,89 @@ const safeStorage = {
   const emptyState = document.getElementById('formula-empty-state');
   const clearSearchBtn = document.getElementById('clear-search-btn');
 
-  function filterFormulae(query) {
-    const term = (query || '').toLowerCase().trim();
+  const chips = document.querySelectorAll('.chip');
+  const resultCount = document.getElementById('result-count');
+  let activeFilter = 'all';
+
+  function matchesFilter(card) {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'mcp') return card.hasAttribute('data-mcp');
+    return card.getAttribute('data-category') === activeFilter;
+  }
+
+  function applyFilters() {
+    const term = searchInput ? searchInput.value.toLowerCase().trim() : '';
     let visibleCount = 0;
 
     formulaCards.forEach(function (card) {
-      const name = (card.getAttribute('data-name') || '').toLowerCase();
-      const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
-      const bodyText = (card.textContent || '').toLowerCase();
-
-      const matches = !term || name.includes(term) || keywords.includes(term) || bodyText.includes(term);
-
-      if (matches) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
+      const text = `${card.getAttribute('data-keywords') || ''} ${card.textContent}`.toLowerCase();
+      const visible = matchesFilter(card) && text.includes(term);
+      card.hidden = !visible;
+      if (visible) visibleCount++;
     });
 
-    if (emptyState) {
-      if (visibleCount === 0) {
-        emptyState.classList.remove('hidden');
-      } else {
-        emptyState.classList.add('hidden');
-      }
-    }
+    if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+    if (resultCount) resultCount.textContent = `${visibleCount} of ${formulaCards.length} formulae`;
   }
 
+  function setFilter(filter) {
+    activeFilter = filter;
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.getAttribute('data-filter') === filter));
+    });
+    applyFilters();
+  }
+
+  function resetFilters() {
+    if (searchInput) searchInput.value = '';
+    setFilter('all');
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () { setFilter(chip.getAttribute('data-filter')); });
+  });
+
   if (searchInput) {
-    searchInput.addEventListener('input', function (e) {
-      filterFormulae(e.target.value);
+    searchInput.addEventListener('input', applyFilters);
+
+    // "/" jumps to search, unless the visitor is already typing somewhere
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+      e.preventDefault();
+      searchInput.focus();
     });
   }
 
   if (clearSearchBtn && searchInput) {
     clearSearchBtn.addEventListener('click', function () {
-      searchInput.value = '';
-      filterFormulae('');
+      resetFilters();
       searchInput.focus();
     });
   }
+
+  // Deep links such as #rtfs show that card, whatever filter is on, with its details open
+  function openLinkedCard() {
+    const card = document.getElementById(window.location.hash.slice(1));
+    if (!card || !card.classList.contains('formula-card')) return;
+    if (card.hidden) resetFilters();
+    const more = card.querySelector('.card-more');
+    if (more) more.open = true;
+    card.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openLinkedCard);
+  window.tapUi.applyFilters = applyFilters;
+  window.tapUi.openLinkedCard = openLinkedCard;
 })();
 
   // 5. Interactive Install & MCP Config Builder
+  // Only servers that answer an MCP initialize request as packaged by this tap.
   const MCP_SERVERS = {
-    'forex-pytory': { command: 'forex-mcp' },
     'izko-gold-price-api': { command: 'izko-gold-price-mcp' },
-    'izmir-cli': { command: 'izmir-mcp' },
     'izmir-data': { command: 'izmir-mcp' },
     'resmi-gazete-cli': { command: 'resmi-gazete-mcp' },
-    'robo-market-search': { command: 'robo-mcp' },
     'rtfs': { command: 'rtfs', args: ['mcp', '--transport', 'stdio'] },
-    'rubberorca': { command: 'rubberorca-mcp' },
-    'rxresume': { command: 'rxresume-mcp' },
-    'yargitay-karar-scraper': { command: 'yargitay-karar-mcp' }
+    'rubberorca': { command: 'rubberorca-mcp' }
   };
 
   // Pairs that install a binary with the same name; Homebrew links only one of each.
@@ -236,6 +264,13 @@ const safeStorage = {
     const name = card.getAttribute('data-name');
     const header = card.querySelector('.card-header');
     if (!name || !header) return;
+    if (MCP_SERVERS[name]) {
+      card.setAttribute('data-mcp', '');
+      const badge = document.createElement('span');
+      badge.className = 'mcp-badge';
+      badge.textContent = 'MCP';
+      header.querySelector('.card-title-group').appendChild(badge);
+    }
     const label = document.createElement('label');
     label.className = 'formula-select-label';
     label.innerHTML = `<input type="checkbox" class="formula-select" value="${name}"> Select`;
@@ -301,3 +336,6 @@ const safeStorage = {
       applyView(mode);
     });
   });
+
+  window.tapUi.applyFilters();
+  window.tapUi.openLinkedCard();

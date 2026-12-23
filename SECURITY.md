@@ -9,7 +9,7 @@ Only the formula definitions on the `main` branch are supported. Each formula tr
 | Every formula in [`Formula/`](Formula/) | The version currently on `main` | Formula bump PR (automated via `brew bump` or upstream `repository_dispatch`) |
 | Tap infrastructure (GitHub Actions, `scripts/`, website) | `main` | Direct fix on `main` |
 
-Vulnerabilities in a tool's own code belong in that tool's upstream repository, linked from the [formulae table](README.md#available-formulae). Report here when the problem is in the packaging: a wrong checksum, an unpinned or substituted dependency, an unsafe install step, or a workflow weakness.
+Vulnerabilities in a tool's own code belong in that tool's upstream repository, linked from the [formulae table](README.md#catalog). Report here when the problem is in the packaging: a wrong checksum, an unpinned or substituted dependency, an unsafe install step, or a workflow weakness.
 
 ## Reporting a Vulnerability
 

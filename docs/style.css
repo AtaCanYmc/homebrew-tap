@@ -1073,3 +1073,152 @@ html, body {
   border-radius: var(--radius-md);
   font-size: 0.85rem;
 }
+
+/* Catalog: category filters */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: color var(--trans-fast), border-color var(--trans-fast);
+}
+.chip:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+.chip[aria-pressed="true"] {
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.result-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Catalog: compact cards with collapsible details */
+.formula-card[hidden] {
+  display: none !important;
+}
+.formula-card,
+.content-section,
+#quick-start {
+  scroll-margin-top: 5.5rem;
+}
+.formula-card:target {
+  border-color: var(--accent);
+}
+@media (min-width: 960px) {
+  .formula-grid:not(.view-list) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.mcp-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  color: var(--text-primary);
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  border-radius: var(--radius-sm);
+}
+.card-notice {
+  padding: var(--space-2) var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  border-radius: var(--radius-md);
+}
+.card-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
+.card-more summary {
+  padding: var(--space-2) 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.card-more summary:hover {
+  color: var(--text-primary);
+}
+.card-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+}
+.card-more .card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.formula-grid.view-list .card-more,
+.formula-grid.view-list .card-notice {
+  display: none;
+}
+
+/* Keyboard access */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border-radius: var(--radius-md);
+}
+.skip-link:focus {
+  top: var(--space-2);
+}
+.chip:focus-visible,
+.card-more summary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Long commands scroll inside their own box instead of spilling out of the card */
+.formula-card code[id^="cmd-"] {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Two-column cards: title on its own row, actions below, and room for the full install command */
+.formula-grid:not(.view-list) .card-title-group {
+  flex: 1 1 100%;
+}
+.formula-grid:not(.view-list) code[id^="cmd-"] {
+  font-size: 0.8rem;
+}
+.formula-card .install-block code[id^="cmd-"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

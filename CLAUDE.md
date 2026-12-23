@@ -10,10 +10,11 @@ A personal Homebrew tap (`AtaCanYmc/tap`). The only "code" is Ruby formula defin
 
 ```bash
 make test        # ruby -c on every formula + node --check docs/app.js + docs-check (what CI's docs-sync job runs)
-make sync        # rewrite versions/counts in README, Formula/README.md, docs/index.html, docs/llms.txt
+make sync        # rewrite versions/dependencies/counts in README, docs/FORMULAE.md, Formula/README.md, docs/index.html, docs/llms.txt
 make style       # brew style Formula/*.rb
 make audit       # brew audit --strict --tap=AtaCanYmc/tap (audits the installed tap clone, not this checkout)
 make livecheck   # brew livecheck --tap=AtaCanYmc/tap
+make social      # re-render docs/social-card.png from scripts/social-card.html (needs Google Chrome)
 make diagram     # re-render docs/architecture.png from docs/architecture.html (needs Google Chrome)
 ```
 
@@ -22,24 +23,25 @@ Single formula:
 ```bash
 brew audit --strict AtaCanYmc/tap/<name>   # Homebrew refuses audit on file paths
 brew style --fix ./Formula/<name>.rb
-brew install --build-from-source ./Formula/<name>.rb
-brew test ./Formula/<name>.rb
+brew install --build-from-source AtaCanYmc/tap/<name>   # builds the installed tap clone, not this checkout
+brew test AtaCanYmc/tap/<name>
 curl -sL <tarball-url> | shasum -a 256   # sha256 for url bumps
 ```
 
 ## Doc-sync invariant (most common source of CI failures)
 
-`scripts/sync_docs.py --check` (run by `make test`) fails unless every formula name appears in all four of `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt`; stale versions only warn, because bump PRs change `Formula/` first. Adding a formula means touching several places by hand, then running `make sync`:
+`scripts/sync_docs.py --check` (run by `make test`) fails unless every formula name appears in all of `README.md`, `docs/FORMULAE.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt`; stale versions only warn, because bump PRs change `Formula/` first. Adding a formula means touching several places by hand, then running `make sync`:
 
-- `README.md`: TOC entry, "Available Formulae" table row, "Formula Details" section
+- `README.md`: row in the matching "Catalog" table
+- `docs/FORMULAE.md`: `## <name>` section with usage and a `- **Dependencies**:` line (filled by `make sync`)
 - `Formula/README.md`: table row
-- `docs/index.html`: a `<article class="formula-card" data-name="...">` card (with `<h3 class="formula-name">` + `<span class="version-badge">`), and a profile card in the `#brewfile` section if it joins a `Brewfile.*` profile
-- `docs/app.js` `MCP_SERVERS` map, if the tool ships an MCP server (the hero's MCP count is synced from it), and `CONFLICTS` if it shares a binary name with another formula
+- `docs/index.html`: a `<article class="formula-card" id="..." data-category="..." data-name="...">` card (with `<h3 class="formula-name">` + `<span class="version-badge">`), and a profile card in the `#brewfile` section if it joins a `Brewfile.*` profile
+- `docs/app.js` `MCP_SERVERS` map, if the packaged MCP server answers an `initialize` request (check it: upstream often puts it behind an optional extra the formula doesn't install; the hero's MCP count is synced from it), and `CONFLICTS` if it shares a binary name with another formula
 - `docs/llms.txt` (one bullet per formula: name, version in parentheses, description), and the matching `Brewfile.*` category profile (ai-mcp / civic-tr / hardware) where relevant
 
 `scripts/sync_docs.py` is the single source for version syncing (used by `make sync`, `autobump.yml`, and `bump-formula.yml`). It parses the version from `version "..."` or the top-level `url` (`v1.2.3` / `-1.2.3` before `.tar.gz|.tgz|.zip`) and rewrites table cells, `version-badge` spans, llms.txt lines, the "N standalone CLI" counts, the site's `data-stat="formulae"` number, and the bug-report template's formula dropdown. Keep that markup in the shape its regexes expect.
 
-The user's `tap-brewer` skill appends a `## Formulas` table to the README when it can't find its own table header. This README's catalog is the "Available Formulae" table, so don't keep a second `## Formulas` section if one reappears.
+The user's `tap-brewer` skill appends a `## Formulas` table to the README when it can't find its own table header. This README's catalog is the set of "Catalog" tables, so don't keep a second `## Formulas` section if one reappears.
 
 ## Automation
 
@@ -47,7 +49,8 @@ See `docs/AUTOMATION.md` for details. In short:
 
 - `bump-formula.yml`: upstream repos send `repository_dispatch` (`bump-formula`, payload `formula`/`version`/`url`/`sha256`); the workflow edits the formula, runs `brew update-python-resources` for Virtualenv formulae, style/audit, and opens a PR.
 - `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml` (a `GITHUB_TOKEN` push triggers no workflows).
-- `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu.
+- `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu. Green does not mean the formula works: unbottled formulae that fail to build or test are only logged as `SKIPPED`. Search the log for `did not build` and `Skipped or failed formulae`.
+- When a formula in the README's "Known Issues" is fixed, remove it there, its ⚠️ in the catalog, its note in `docs/FORMULAE.md`, and its `card-notice` in `docs/index.html`.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
 - `livecheck.yml`: weekly; writes a livecheck table to the job summary.
 - Binary clashes are declared with `conflicts_with` (`izmir-cli`/`izmir-data` share `izmir-mcp`; `rxresume`/`rxresume-js` share `rxresume`). Keep Brewfile profiles and website snippets from listing both halves of a pair.
