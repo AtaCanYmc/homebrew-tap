@@ -1,10 +1,10 @@
 class IzkoGoldPriceApi < Formula
   include Language::Python::Virtualenv
 
-  desc "Izmir Jewelers Chamber gold and currency rates CLI, REST API, and MCP server"
+  desc "Izmir Jewelers Chamber gold prices CLI, REST API, and MCP server"
   homepage "https://github.com/AtaCanYmc/izko-gold-price-api"
-  url "https://github.com/AtaCanYmc/izko-gold-price-api/archive/refs/tags/v0.2.0.tar.gz" # x-release-please-version
-  sha256 "f495a452580659aff913e7c3636930831cd501f33dffa2c06b84758800785493"
+  url "https://github.com/AtaCanYmc/izko-gold-price-api/archive/refs/tags/v0.2.1.tar.gz" # x-release-please-version
+  sha256 "b7c8dcb59b98c6a5a20dbca0be08bc036321ff49aaaf0f609b35b6e32784a5f3"
   license "MIT"
   head "https://github.com/AtaCanYmc/izko-gold-price-api.git", branch: "main"
 
