@@ -10,7 +10,7 @@ This directory contains Homebrew formula specifications (`.rb`) maintained in th
 | :--- | :--- | :--- | :--- | :--- |
 | [`forex-pytory.rb`](forex-pytory.rb) | `forex-pytory` | `0.5.1` | Apache-2.0 | `forex-scraper`, `forex-mcp` |
 | [`home-lite-llm.rb`](home-lite-llm.rb) | `home-lite-llm` | `1.3.1` | MIT | `hlm` |
-| [`izko-gold-price-api.rb`](izko-gold-price-api.rb) | `izko-gold-price-api` | `0.2.0` | MIT | `izko-gold-price-api`, `izko-gold-price-mcp` |
+| [`izko-gold-price-api.rb`](izko-gold-price-api.rb) | `izko-gold-price-api` | `0.2.1` | MIT | `izko-gold-price-api`, `izko-gold-price-mcp` |
 | [`izmir-cli.rb`](izmir-cli.rb) | `izmir-cli` | `2.5.0` | Apache-2.0 | `izmir-cli`, `izmir`, `izmir-mcp` |
 | [`izmir-data.rb`](izmir-data.rb) | `izmir-data` | `0.4.1` | Apache-2.0 | `izmir-data`, `izmir-mcp` |
 | [`lumina.rb`](lumina.rb) | `lumina` | `1.3.0` | MIT | `lumina` |
