@@ -60,7 +60,7 @@ Usage examples and dependencies for each formula are in the [Formula Reference](
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`forex-pytory`](docs/FORMULAE.md#forex-pytory) | `0.5.1` | Economic calendar CLI and MCP server across financial markets | `forex-scraper`, `forex-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/forex-pytory) |
 | [`rxresume`](docs/FORMULAE.md#rxresume) | `0.9.0` | Reactive Resume API client and CLI (Python), with an MCP server | `rxresume`, `rxresume-mcp` | MIT | [Source](https://github.com/AtaCanYmc/reactive-resume-api-client-py) |
-| [`rxresume-js`](docs/FORMULAE.md#rxresume-js) | `1.4.0` | Reactive Resume SDK and CLI (TypeScript) | `rxresume` | MIT | [Source](https://github.com/AtaCanYmc/reactive-resume-api-client-js) |
+| [`rxresume-js`](docs/FORMULAE.md#rxresume-js) | `1.4.1` | Reactive Resume SDK and CLI (TypeScript) | `rxresume` | MIT | [Source](https://github.com/AtaCanYmc/reactive-resume-api-client-js) |
 
 ## Quick Start
 
