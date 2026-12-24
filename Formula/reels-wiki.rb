@@ -7,6 +7,7 @@ class ReelsWiki < Formula
   sha256 "ec32236a2394b5816f44a6ba037f0b7ff114e988fea902adbaecbe644fb25b94"
   license "MIT"
 
+  depends_on "rust" => :build # for uv_build, which builds python-frontmatter
   depends_on "certifi"
   depends_on "cryptography"
   depends_on "libyaml"
@@ -255,7 +256,7 @@ class ReelsWiki < Formula
     venv = virtualenv_create(libexec, "python3.14")
     venv.pip_install resources.reject { |r| r.name == "google-genai" }
     resource("google-genai").stage do
-      # twine is only an upload tool, but building it needs Rust.
+      # twine is only an upload tool, and building it adds many packages.
       inreplace "pyproject.toml", /"twine[^"]*",? */, ""
       venv.pip_install Pathname.pwd
     end
