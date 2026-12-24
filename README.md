@@ -30,7 +30,7 @@ Usage examples and dependencies for each formula are in the [Formula Reference](
 
 | Formula | Version | What it does | Commands | License | Upstream |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`izko-gold-price-api`](docs/FORMULAE.md#izko-gold-price-api) | `0.2.0` | Izmir Jewelers Chamber gold and currency rates: CLI, REST API, and MCP server | `izko-gold-price-api`, `izko-gold-price-mcp` | MIT | [Source](https://github.com/AtaCanYmc/izko-gold-price-api) |
+| [`izko-gold-price-api`](docs/FORMULAE.md#izko-gold-price-api) | `0.2.0` | Izmir Jewelers Chamber gold prices: CLI, REST API, and MCP server | `izko-gold-price-api`, `izko-gold-price-mcp` | MIT | [Source](https://github.com/AtaCanYmc/izko-gold-price-api) |
 | [`izmir-cli`](docs/FORMULAE.md#izmir-cli) | `2.5.0` | Izmir Metropolitan Municipality open data CLI and MCP server (Node.js) | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-js) |
 | [`izmir-data`](docs/FORMULAE.md#izmir-data) | `0.4.1` | Izmir Metropolitan Municipality open data CLI and MCP server (Python) | `izmir-data`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-py) |
 | [`resmi-gazete-cli`](docs/FORMULAE.md#resmi-gazete-cli) | `0.1.5` | Turkish Official Gazette search CLI and MCP server | `resmi-gazete-cli`, `resmi-gazete-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/resmi-gazete-cli) |

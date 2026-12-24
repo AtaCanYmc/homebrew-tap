@@ -41,7 +41,7 @@ hlm help
 
 ## izko-gold-price-api
 
-`izko-gold-price-api` scrapes live gold and currency rates from the Izmir Jewelers Chamber (`izko.org.tr`) using headless Chromium via Playwright, exposing a CLI, Flask REST API, and stdio MCP server.
+`izko-gold-price-api` scrapes live gold prices from the Izmir Jewelers Chamber (`izko.org.tr`) using headless Chromium via Playwright, exposing a CLI, Flask REST API, and stdio MCP server.
 
 ```bash
 # Verify installation and inspect available commands
@@ -49,7 +49,7 @@ izko-gold-price-api --help
 
 # Fetch live rates or a single price field
 izko-gold-price-api scrape --pretty
-izko-gold-price-api scrape --field GramAltin
+izko-gold-price-api scrape --field Ceyrek
 
 # Start the Flask REST API server
 izko-gold-price-api serve --host 127.0.0.1 --port 5000
