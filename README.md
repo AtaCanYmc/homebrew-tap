@@ -31,7 +31,7 @@ Usage examples and dependencies for each formula are in the [Formula Reference](
 | Formula | Version | What it does | Commands | License | Upstream |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`izko-gold-price-api`](docs/FORMULAE.md#izko-gold-price-api) | `0.2.1` | Izmir Jewelers Chamber gold prices: CLI, REST API, and MCP server | `izko-gold-price-api`, `izko-gold-price-mcp` | MIT | [Source](https://github.com/AtaCanYmc/izko-gold-price-api) |
-| [`izmir-cli`](docs/FORMULAE.md#izmir-cli) | `2.5.0` | Izmir Metropolitan Municipality open data CLI and MCP server (Node.js) | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-js) |
+| [`izmir-cli`](docs/FORMULAE.md#izmir-cli) | `2.6.0` | Izmir Metropolitan Municipality open data CLI and MCP server (Node.js) | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-js) |
 | [`izmir-data`](docs/FORMULAE.md#izmir-data) | `0.4.1` | Izmir Metropolitan Municipality open data CLI and MCP server (Python) | `izmir-data`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-py) |
 | [`resmi-gazete-cli`](docs/FORMULAE.md#resmi-gazete-cli) | `0.1.5` | Turkish Official Gazette search CLI and MCP server | `resmi-gazete-cli`, `resmi-gazete-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/resmi-gazete-cli) |
 | [`yargitay-karar-scraper`](docs/FORMULAE.md#yargitay-karar-scraper) | `0.1.5` | Turkish Court of Cassation decision search CLI, with an MCP server | `yargitay-karar-cli`, `yargitay-karar-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/yargitay-karar-scraper) |
@@ -42,7 +42,7 @@ Usage examples and dependencies for each formula are in the [Formula Reference](
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`home-lite-llm`](docs/FORMULAE.md#home-lite-llm) | `1.3.1` | Self-hosted LiteLLM gateway CLI for local and cloud AI routing | `hlm` | MIT | [Source](https://github.com/AtaCanYmc/home-lite-llm) |
 | [`reels-wiki`](docs/FORMULAE.md#reels-wiki) | `0.1.5` | Turn saved Instagram Reels into atomic Obsidian LLM Wiki notes, with an MCP server | `reels-sync`, `reels-wiki-mcp` | MIT | [Source](https://github.com/AtaCanYmc/reels-wiki) |
-| [`rtfs`](docs/FORMULAE.md#rtfs) | `0.1.15` | Movie and TV script search CLI, Python SDK, and MCP server | `rtfs` | AGPL-3.0-or-later | [Source](https://github.com/AtaCanYmc/rtfs) |
+| [`rtfs`](docs/FORMULAE.md#rtfs) | `0.1.16` | Movie and TV script search CLI, Python SDK, and MCP server | `rtfs` | AGPL-3.0-or-later | [Source](https://github.com/AtaCanYmc/rtfs) |
 | [`stock-fetcher`](docs/FORMULAE.md#stock-fetcher) | `0.5.0` | Stock image search and download across six providers | `stock-fetcher` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/stock-fetcher) |
 
 ### Hardware and 3D
