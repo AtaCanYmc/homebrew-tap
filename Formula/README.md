@@ -12,7 +12,7 @@ This directory contains Homebrew formula specifications (`.rb`) maintained in th
 | [`home-lite-llm.rb`](home-lite-llm.rb) | `home-lite-llm` | `1.3.1` | MIT | `hlm` |
 | [`izko-gold-price-api.rb`](izko-gold-price-api.rb) | `izko-gold-price-api` | `0.2.0` | MIT | `izko-gold-price-api`, `izko-gold-price-mcp` |
 | [`izmir-cli.rb`](izmir-cli.rb) | `izmir-cli` | `2.5.0` | Apache-2.0 | `izmir-cli`, `izmir`, `izmir-mcp` |
-| [`izmir-data.rb`](izmir-data.rb) | `izmir-data` | `0.3.1` | Apache-2.0 | `izmir-data`, `izmir-mcp` |
+| [`izmir-data.rb`](izmir-data.rb) | `izmir-data` | `0.4.1` | Apache-2.0 | `izmir-data`, `izmir-mcp` |
 | [`lumina.rb`](lumina.rb) | `lumina` | `1.3.0` | MIT | `lumina` |
 | [`reels-wiki.rb`](reels-wiki.rb) | `reels-wiki` | `0.1.5` | MIT | `reels-sync`, `reels-wiki-mcp` |
 | [`resmi-gazete-cli.rb`](resmi-gazete-cli.rb) | `resmi-gazete-cli` | `0.1.5` | Apache-2.0 | `resmi-gazete-cli`, `resmi-gazete-mcp` |
