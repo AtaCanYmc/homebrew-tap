@@ -34,7 +34,7 @@ Usage examples and dependencies for each formula are in the [Formula Reference](
 | [`izmir-cli`](docs/FORMULAE.md#izmir-cli) | `2.5.0` | Izmir Metropolitan Municipality open data CLI and MCP server (Node.js) | `izmir-cli`, `izmir`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-js) |
 | [`izmir-data`](docs/FORMULAE.md#izmir-data) | `0.4.1` | Izmir Metropolitan Municipality open data CLI and MCP server (Python) | `izmir-data`, `izmir-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/izmir-open-data-py) |
 | [`resmi-gazete-cli`](docs/FORMULAE.md#resmi-gazete-cli) | `0.1.5` | Turkish Official Gazette search CLI and MCP server | `resmi-gazete-cli`, `resmi-gazete-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/resmi-gazete-cli) |
-| [`yargitay-karar-scraper`](docs/FORMULAE.md#yargitay-karar-scraper) | `0.1.4` | Turkish Court of Cassation decision search CLI, with an MCP server | `yargitay-karar-cli`, `yargitay-karar-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/yargitay-karar-scraper) |
+| [`yargitay-karar-scraper`](docs/FORMULAE.md#yargitay-karar-scraper) | `0.1.5` | Turkish Court of Cassation decision search CLI, with an MCP server | `yargitay-karar-cli`, `yargitay-karar-mcp` | Apache-2.0 | [Source](https://github.com/AtaCanYmc/yargitay-karar-scraper) |
 
 ### AI and Media
 

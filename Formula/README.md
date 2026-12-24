@@ -23,7 +23,7 @@ This directory contains Homebrew formula specifications (`.rb`) maintained in th
 | [`rxresume.rb`](rxresume.rb) | `rxresume` | `0.9.0` | MIT | `rxresume`, `rxresume-mcp` |
 | [`rxresume-js.rb`](rxresume-js.rb) | `rxresume-js` | `1.4.0` | MIT | `rxresume` |
 | [`stock-fetcher.rb`](stock-fetcher.rb) | `stock-fetcher` | `0.5.0` | Apache-2.0 | `stock-fetcher` |
-| [`yargitay-karar-scraper.rb`](yargitay-karar-scraper.rb) | `yargitay-karar-scraper` | `0.1.4` | Apache-2.0 | `yargitay-karar-cli`, `yargitay-karar-mcp` |
+| [`yargitay-karar-scraper.rb`](yargitay-karar-scraper.rb) | `yargitay-karar-scraper` | `0.1.5` | Apache-2.0 | `yargitay-karar-cli`, `yargitay-karar-mcp` |
 
 ## Formula Standards
 
