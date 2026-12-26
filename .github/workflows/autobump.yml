@@ -49,6 +49,9 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # GITHUB_TOKEN cannot be exempted from the ruleset on main; this deploy key is.
+          ssh-key: ${{ secrets.DOCS_SYNC_DEPLOY_KEY }}
 
       - name: Sync version tags in README and docs
         run: python3 scripts/sync_docs.py
@@ -63,6 +66,6 @@ jobs:
             git add README.md docs/FORMULAE.md Formula/README.md docs/index.html docs/llms.txt .github/ISSUE_TEMPLATE/bug_report.yml
             git commit -m "docs: sync formula versions in README and website [skip ci]"
             git push
-            # Pushes made with GITHUB_TOKEN start no workflows, so deploy the site explicitly.
+            # [skip ci] also skips pages.yml, so deploy the site explicitly.
             gh workflow run pages.yml --ref main
           fi

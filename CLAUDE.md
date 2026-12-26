@@ -53,6 +53,7 @@ See `docs/AUTOMATION.md` for details. In short:
 - When a formula in the README's "Known Issues" is fixed, remove it there, its ⚠️ in the catalog, its note in `docs/FORMULAE.md`, and its `card-notice` in `docs/index.html`.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
 - `livecheck.yml`: weekly; writes a livecheck table to the job summary.
+- The `main` ruleset requires the `tests.yml` jobs by name, so renaming a job or matrix entry means updating the ruleset. `autobump.yml` pushes its docs commit with the `DOCS_SYNC_DEPLOY_KEY` deploy key, which is exempt (`GITHUB_TOKEN` cannot be).
 - Binary clashes are declared with `conflicts_with` (`izmir-cli`/`izmir-data` share `izmir-mcp`; `rxresume`/`rxresume-js` share `rxresume`). Keep Brewfile profiles and website snippets from listing both halves of a pair.
 - Some formula `url` lines carry a `# x-release-please-version` marker; keep it on that line when editing.
 
