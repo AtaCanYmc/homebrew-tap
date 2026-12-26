@@ -14,6 +14,6 @@ class HomeLiteLlm < Formula
   end
 
   test do
-    assert_match "hlm — Home LiteLLM CLI", shell_output("#{bin}/hlm help")
+    assert_match "deliberately broken for a CI check", shell_output("#{bin}/hlm help")
   end
 end
