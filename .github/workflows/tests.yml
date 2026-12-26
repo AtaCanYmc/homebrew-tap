@@ -4,7 +4,7 @@ name: brew test-bot
 on:
   push:
     branches:
-      - main
+      - test/full-build-proof
   pull_request:
   workflow_dispatch:
   schedule:
@@ -65,7 +65,6 @@ jobs:
       - run: brew test-bot --only-tap-syntax
       - name: Build and test formulae
         id: formulae
-        if: github.event_name != 'push'
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]
           then
