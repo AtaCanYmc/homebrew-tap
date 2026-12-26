@@ -8,12 +8,6 @@ Planned work for `AtaCanYmc/homebrew-tap`, in priority order. It carries no date
 
 Seven formulae were broken on `main` while CI was green, so this comes before new features.
 
-- [ ] **Fail CI when a formula fails.** `brew test-bot` reports a failed build or test of an unbottled formula as `SKIPPED` and still passes. Add a step to `tests.yml` that turns this into a failed job.
-  *Done when:* a pull request with a deliberately broken formula goes red on macOS and Linux.
-- [ ] **Require green checks before merging.** The `main` ruleset exists but is disabled, and it lists no required checks. [#40](https://github.com/AtaCanYmc/homebrew-tap/pull/40) was merged before its builds finished, which left `reels-wiki` broken on `main`.
-  *Done when:* GitHub blocks a merge until `docs-sync` and both `test-bot` jobs pass, and the docs commit that `autobump.yml` pushes to `main` still works.
-- [ ] **Build every formula on a schedule.** Pull requests only build the formulae they change, so breakage caused by a new Python, Node, or Homebrew release goes unnoticed. Start with `home-lite-llm`, `lumina`, and `rubberorca`, which the recent repairs did not cover.
-  *Done when:* a scheduled run builds and tests all formulae on both systems and reports failures by name.
 - [ ] **Stop docs syncs from colliding.** `autobump.yml` pushes to `main` on every formula merge. When two merges land close together, the second push is rejected and the run fails, as happened on 24 December 2026.
   *Done when:* runs queue behind each other, or pull the latest `main` before pushing.
 
@@ -37,6 +31,9 @@ Seven formulae were broken on `main` while CI was green, so this comes before ne
 
 ## Recently Completed
 
+- CI builds every formula weekly on macOS and Linux, not only the changed ones.
+- `main` requires a pull request with passing checks ([#51](https://github.com/AtaCanYmc/homebrew-tap/pull/51)).
+- CI fails when a changed formula does not build or pass its test ([#50](https://github.com/AtaCanYmc/homebrew-tap/pull/50)).
 - Repaired nine formulae that did not build, did not start, or shipped an MCP server that failed ([#40](https://github.com/AtaCanYmc/homebrew-tap/pull/40), [#42](https://github.com/AtaCanYmc/homebrew-tap/pull/42)).
 - Reworked the website and README, and moved usage examples to the [Formula Reference](FORMULAE.md) ([#39](https://github.com/AtaCanYmc/homebrew-tap/pull/39)).
 - Declared Python resources for four formulae that installed unpinned dependencies ([#35](https://github.com/AtaCanYmc/homebrew-tap/pull/35)).

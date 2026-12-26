@@ -6,6 +6,10 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
+  schedule:
+    # Every Sunday at 5:27 UTC: build all formulae, not only changed ones
+    - cron: 27 5 * * 0
 
 permissions: {}
 
@@ -59,13 +63,22 @@ jobs:
       - run: brew test-bot --only-setup
 
       - run: brew test-bot --only-tap-syntax
-      - run: brew test-bot --only-formulae
+      - name: Build and test formulae
         id: formulae
-        if: github.event_name == 'pull_request'
+        if: github.event_name != 'push'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]
+          then
+            brew test-bot --only-formulae
+          else
+            tap="$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]' | sed 's|/homebrew-|/|')"
+            formulae="$(cd "$(brew --repository "$tap")/Formula" && for f in *.rb; do echo "$tap/${f%.rb}"; done | paste -sd, -)"
+            brew test-bot --only-formulae --testing-formulae="$formulae"
+          fi
 
       # test-bot exits 0 when a formula without a bottle fails to build or test.
       - name: Fail on skipped or failed formulae
-        if: steps.formulae.outputs.skipped_or_failed_formulae != ''
+        if: ${{ !cancelled() && steps.formulae.outputs.skipped_or_failed_formulae != '' }}
         env:
           FORMULAE: ${{ steps.formulae.outputs.skipped_or_failed_formulae }}
         run: |
