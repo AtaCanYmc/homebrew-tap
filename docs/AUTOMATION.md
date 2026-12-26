@@ -16,7 +16,9 @@ This document describes the automated workflows, local `Makefile` targets, and c
 
 ## Reading `brew test-bot` Results
 
-A green `test-bot` job does not prove that a formula works. This tap ships no bottles, and `brew test-bot` only reports a build or test failure of an unbottled formula as `SKIPPED`, without failing the job. Before merging a bump, search the job log for `did not build` and `Skipped or failed formulae`.
+This tap ships no bottles, and `brew test-bot` itself only reports a build or test failure of an unbottled formula as `SKIPPED`, without failing. The **Fail on skipped or failed formulae** step in `tests.yml` reads the list that `test-bot` leaves behind, fails the job, and names the formulae. To find the cause, search the job log for `did not build` or `FAILED`.
+
+The step also fails for formulae that `test-bot` skips on purpose: disabled ones, and ones whose requirements the runner does not meet, such as a macOS-only formula on Linux. The tap has none of these today.
 
 Pull requests opened by `github-actions[bot]` also wait for a maintainer to approve their workflow run. Until then the checks show as `action_required`.
 
