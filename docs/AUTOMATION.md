@@ -22,6 +22,15 @@ The step also fails for formulae that `test-bot` skips on purpose: disabled ones
 
 Pull requests opened by `github-actions[bot]` also wait for a maintainer to approve their workflow run. Until then the checks show as `action_required`.
 
+## Merging to `main`
+
+The `main` ruleset requires a pull request with passing `docs-sync`, `test-bot (macos-26)`, and `test-bot (ubuntu-latest, …)` checks. The required names must match the job names in `tests.yml`: if you change the runner matrix, update the ruleset too, or every pull request will wait for a check that never runs.
+
+Two things are exempt:
+
+- **Repository admins**, because the release workflows of some upstream repositories, such as `rtfs`, push formula bumps straight to `main` with an admin's token. Those bumps are not tested here.
+- **Deploy keys**, for the docs commit that `autobump.yml` pushes after a formula changes. It uses the key stored in the `DOCS_SYNC_DEPLOY_KEY` secret. To replace it, add a new deploy key with write access, update the secret, and delete the old key.
+
 ## Upstream `repository_dispatch` Contract
 
 Upstream repositories can trigger `bump-formula.yml` on release by sending a `repository_dispatch` event with a fine-grained PAT (`COMMITTER_TOKEN`) scoped to `AtaCanYmc/homebrew-tap`:
@@ -50,7 +59,7 @@ Upstream repositories can trigger `bump-formula.yml` on release by sending a `re
 3. `brew style --fix` and `brew audit --strict` validate the formula.
 4. `scripts/sync_docs.py` writes the new version into `README.md`, `Formula/README.md`, `docs/index.html`, and `docs/llms.txt` in the same PR.
 5. `peter-evans/create-pull-request@v8` opens a pull request on `main`.
-6. Merging into `main` triggers `autobump.yml`, which re-syncs the docs if needed, commits with `[skip ci]`, and dispatches `pages.yml` (pushes made with `GITHUB_TOKEN` start no workflows on their own).
+6. Merging into `main` triggers `autobump.yml`, which re-syncs the docs if needed, commits with `[skip ci]`, and dispatches `pages.yml` (which `[skip ci]` would otherwise skip).
 
 ## Local `Makefile` Targets
 

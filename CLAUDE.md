@@ -48,7 +48,7 @@ The user's `tap-brewer` skill appends a `## Formulas` table to the README when i
 See `docs/AUTOMATION.md` for details. In short:
 
 - `bump-formula.yml`: upstream repos send `repository_dispatch` (`bump-formula`, payload `formula`/`version`/`url`/`sha256`); the workflow edits the formula, runs `brew update-python-resources` for Virtualenv formulae, style/audit, and opens a PR.
-- `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml` (a `GITHUB_TOKEN` push triggers no workflows).
+- `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml`. It pushes with the `DOCS_SYNC_DEPLOY_KEY` deploy key, which is exempt from the `main` ruleset (`GITHUB_TOKEN` cannot be). The ruleset requires the `tests.yml` jobs by name, so renaming a job or matrix entry means updating it.
 - `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu. `test-bot` itself exits 0 when an unbottled formula fails to build or test (`SKIPPED`), so a later step fails the job from its `skipped_or_failed_formulae` output; keep that step. Only pull requests build formulae, and only the changed ones.
 - When a formula in the README's "Known Issues" is fixed, remove it there, its ⚠️ in the catalog, its note in `docs/FORMULAE.md`, and its `card-notice` in `docs/index.html`.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
