@@ -58,7 +58,17 @@ jobs:
 
       - run: brew test-bot --only-tap-syntax
       - run: brew test-bot --only-formulae
+        id: formulae
         if: github.event_name == 'pull_request'
+
+      # test-bot exits 0 when a formula without a bottle fails to build or test.
+      - name: Fail on skipped or failed formulae
+        if: steps.formulae.outputs.skipped_or_failed_formulae != ''
+        env:
+          FORMULAE: ${{ steps.formulae.outputs.skipped_or_failed_formulae }}
+        run: |
+          echo "::error title=Skipped or failed formulae::$FORMULAE"
+          exit 1
 
       - name: Upload bottles as artifact
         if: always() && github.event_name == 'pull_request'

@@ -94,4 +94,4 @@ Commits must follow the [Conventional Commits](https://www.conventionalcommits.o
 1. Push your branch to your fork.
 2. Open a Pull Request against the `main` branch of `AtaCanYmc/homebrew-tap`.
 3. Complete the pull request checklist.
-4. Ensure all GitHub Actions CI checks pass, and read the `brew test-bot` log: a formula without a bottle that fails to build or test is reported as `SKIPPED` while the job stays green.
+4. Ensure all GitHub Actions CI checks pass. The `test-bot` jobs fail if a changed formula does not build or pass its test.
