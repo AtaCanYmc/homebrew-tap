@@ -49,7 +49,7 @@ See `docs/AUTOMATION.md` for details. In short:
 
 - `bump-formula.yml`: upstream repos send `repository_dispatch` (`bump-formula`, payload `formula`/`version`/`url`/`sha256`); the workflow edits the formula, runs `brew update-python-resources` for Virtualenv formulae, style/audit, and opens a PR.
 - `autobump.yml`: daily `brew bump`; on push to `main` touching `Formula/*.rb` it syncs versions into the docs, commits with `[skip ci]`, and dispatches `pages.yml` (a `GITHUB_TOKEN` push triggers no workflows).
-- `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu. `test-bot` itself exits 0 when an unbottled formula fails to build or test (`SKIPPED`), so a later step fails the job from its `skipped_or_failed_formulae` output; keep that step. Only pull requests build formulae, and only the changed ones.
+- `tests.yml`: `make test` plus `brew test-bot` on macOS and Ubuntu. `test-bot` itself exits 0 when an unbottled formula fails to build or test (`SKIPPED`), so a later step fails the job from its `skipped_or_failed_formulae` output; keep that step. Pull requests build only the changed formulae; the weekly schedule and manual runs build all of them.
 - When a formula in the README's "Known Issues" is fixed, remove it there, its ⚠️ in the catalog, its note in `docs/FORMULAE.md`, and its `card-notice` in `docs/index.html`.
 - `auto-merge.yml`: auto-approves/merges Dependabot and github-actions PRs.
 - `livecheck.yml`: weekly; writes a livecheck table to the job summary.

@@ -11,7 +11,7 @@ This document describes the automated workflows, local `Makefile` targets, and c
 | [`.github/workflows/bump-formula.yml`](../.github/workflows/bump-formula.yml) | `repository_dispatch` (`bump-formula`) | Updates `url` and `sha256`, refreshes Python resources, runs `brew style --fix` and `brew audit --strict`, opens PR | `contents: write`, `pull-requests: write` |
 | [`.github/workflows/livecheck.yml`](../.github/workflows/livecheck.yml) | Weekly cron (`0 4 * * 1`), `workflow_dispatch` | Runs `brew livecheck --tap=AtaCanYmc/tap --json` and writes a per-formula table (current, upstream, errors) to the run's job summary | `contents: read` |
 | [`.github/workflows/autobump.yml`](../.github/workflows/autobump.yml) | Daily cron (`50 3 * * *`), `workflow_dispatch`, `push` (`Formula/*.rb`) | Runs `brew bump`, syncs formula versions into the docs via `scripts/sync_docs.py`, and dispatches `pages.yml` | `actions: write`, `contents: write`, `pull-requests: write` |
-| [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) | `push` (`main`), `pull_request` | Runs `make test` (`docs-sync` job) and `brew test-bot` on macOS and Ubuntu | `contents: read` |
+| [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) | `push` (`main`), `pull_request`, weekly cron (`27 5 * * 0`), `workflow_dispatch` | Runs `make test` (`docs-sync` job) and `brew test-bot` on macOS and Ubuntu. Pull requests build the changed formulae; weekly and manual runs build all of them | `contents: read` |
 | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) | `push` (`main` / `docs/`) | Deploys `docs/` to GitHub Pages | `pages: write`, `id-token: write` |
 
 ## Reading `brew test-bot` Results
@@ -21,6 +21,8 @@ This tap ships no bottles, and `brew test-bot` itself only reports a build or te
 The step also fails for formulae that `test-bot` skips on purpose: disabled ones, and ones whose requirements the runner does not meet, such as a macOS-only formula on Linux. The tap has none of these today.
 
 Pull requests opened by `github-actions[bot]` also wait for a maintainer to approve their workflow run. Until then the checks show as `action_required`.
+
+Weekly runs build every formula, because a new Python, Node, or Homebrew release can break one that nobody changed. When a run fails, the error annotation lists the broken formulae. To check them all at any time, start `brew test-bot` from the **Actions** tab.
 
 ## Merging to `main`
 
