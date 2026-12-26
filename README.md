@@ -183,6 +183,7 @@ make audit    # strict Homebrew audit of the installed tap
 ```
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): formula standards, branch names, and testing a change locally
+- [docs/ROADMAP.md](docs/ROADMAP.md): planned work, in priority order
 - [docs/AUTOMATION.md](docs/AUTOMATION.md): GitHub Actions workflows and the release dispatch contract
 - [SECURITY.md](SECURITY.md): how to report a vulnerability
 
