@@ -24,6 +24,8 @@ jobs:
 
   test-bot:
     strategy:
+      # Let both systems finish, so a failure shows whether it affects one or both.
+      fail-fast: false
       matrix:
         os: [ macos-26 ]
         include:
