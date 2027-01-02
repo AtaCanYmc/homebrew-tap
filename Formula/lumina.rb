@@ -3,8 +3,8 @@ class Lumina < Formula
 
   desc "Lithophane and Spiral Betty 3D Art Generator CLI"
   homepage "https://github.com/AtaCanYmc/lumina"
-  url "https://files.pythonhosted.org/packages/c1/61/354f3b9a1efd72e23777e776eebef7cc2f8f14eb1885b0905a5ea91690fb/lumina_tools-1.3.0.tar.gz"
-  sha256 "0cbd8df8cf019964aa515ca11609f5bfeb988e716b1409e161eb42794715544c"
+  url "https://files.pythonhosted.org/packages/fe/48/1f3f7ff1ef00558ccd8fc985ffb6d191e976ede0112d43c84dd3ae6bd7c8/lumina_tools-1.5.0.tar.gz"
+  sha256 "8234ab7104701cf072c48544cc2cb041c8dd6da74852cd5cd5bf41e1d8011067"
   license "MIT"
 
   depends_on "numpy"
@@ -17,8 +17,8 @@ class Lumina < Formula
   end
 
   resource "numpy" do
-    url "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz"
-    sha256 "5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf"
+    url "https://files.pythonhosted.org/packages/fd/66/434d5e79011b6858131da5fe68ec436187e4524c5448d8b070ecfa4b7088/numpy-2.6.0.tar.gz"
+    sha256 "6fcc9ec1756182441386a98badcdda90f3f4146b80732bbb8dd0f46e2e5ac42f"
   end
 
   resource "numpy-stl" do
@@ -32,8 +32,8 @@ class Lumina < Formula
   end
 
   resource "python-utils" do
-    url "https://files.pythonhosted.org/packages/f6/bf/e4cc07248ca65fe5065a9712efeace1eba6b0c77c72fc24cbfc8a79ddd80/python_utils-4.2.2.tar.gz"
-    sha256 "6c51c46e600c67ad5f16c4205ba875ced4372e560561c5aa3cf52ff1d4657471"
+    url "https://files.pythonhosted.org/packages/43/6a/03b5f84bdd43127e03156c3c3938915e25730df83bb77ed75f594c4df1c5/python_utils-5.0.0.tar.gz"
+    sha256 "0f1df037abb0683609242c621e9d9fcfe9dd65d96f52e4c2db473c90788a44cb"
   end
 
   resource "typing-extensions" do
